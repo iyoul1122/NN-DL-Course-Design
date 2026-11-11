@@ -1,0 +1,28 @@
+# 任务二：视觉编码器 + MealHead（结构化膳食记录）
+# model_type 仅用于决定复用哪类编码器（cnn_gru->global, grid_transformer->grid）
+exp_name: task2
+seed: 42
+device: auto
+
+# data_root 下需含 meal_annotations.json 与 images/（运行脚本时 cwd=code/）
+data_root: "."
+batch_size: 64
+num_workers: 4
+max_caption_len: 32             # 同时作为 item 序列最大长度
+
+model_type: grid_transformer
+embed_dim: 512
+vocab_size: 0
+
+lr: 0.0001
+epochs: 30
+teacher_forcing_ratio: 1.0
+weight_decay: 0.0
+
+max_len: 30
+beam_size: 3
+
+metrics:
+  - BLEU
+  - METEOR
+  - ROUGE-L

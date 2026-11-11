@@ -1,0 +1,27 @@
+# 任务一：网格表示 + Transformer 编解码（模型3）
+exp_name: task1_grid_transformer
+seed: 42
+device: auto
+
+# data_root 下需含 annotations.json 与 images/（运行脚本时 cwd=code/）
+data_root: "."
+batch_size: 64
+num_workers: 4
+max_caption_len: 32
+
+model_type: grid_transformer    # grid_transformer -> SequenceEncoder + TransformerDecoder
+embed_dim: 512
+vocab_size: 0
+
+lr: 0.0001
+epochs: 30
+teacher_forcing_ratio: 1.0
+weight_decay: 0.0
+
+max_len: 30
+beam_size: 3
+
+metrics:
+  - BLEU
+  - METEOR
+  - ROUGE-L

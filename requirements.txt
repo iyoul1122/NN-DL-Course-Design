@@ -1,0 +1,11 @@
+# 图像描述生成课设 —— 依赖清单
+# 共享件（必装）
+torch>=2.0
+torchvision>=0.15
+pyyaml
+numpy
+Pillow
+tqdm
+tensorboard
+pycocoevalcap
+nltk

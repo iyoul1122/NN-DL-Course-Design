@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# 实验产物
+checkpoints/
+logs/
+runs/
+*.pt
+*.pth
+*.ckpt
+
+# 数据：图像体积大不入库；词表自动生成也不入库
+images/
+vocab.json
+*.zip
+
+# 环境
+.venv/
+env/
+venv/

@@ -1,0 +1,107 @@
+"""任务二训练脚本：视觉编码器 + MealHead 预测结构化膳食记录。
+
+用法（在 code/ 目录下运行）：
+    python scripts/train_task2.py --config configs/task2.yaml
+
+损失 = MSE(数值字段) + CE(item token 序列，忽略 <pad>)。
+"""
+from __future__ import annotations
+
+import argparse
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+import torch
+import torch.nn as nn
+from torch.optim import Adam
+
+from utils.config import load_config
+from utils.seed import set_seed
+from utils.device import get_device
+from utils.logger import setup_logging
+from data.build import build_meal_dataloaders
+from models.task2 import build_task2_model
+from eval.evaluate import evaluate_meal_model
+
+
+def parse_args() -> argparse.Namespace:
+    p = argparse.ArgumentParser(description="训练任务二（结构化膳食记录）模型")
+    p.add_argument("--config", required=True, help="配置文件 yaml 路径")
+    p.add_argument("--ckpt_dir", default="checkpoints", help="checkpoint 保存目录")
+    return p.parse_args()
+
+
+def train_one_epoch(model, loader, optimizer, criterion_num: nn.MSELoss,
+                    criterion_item: nn.CrossEntropyLoss, device, log):
+    model.train()
+    running, n = 0.0, 0
+    for batch in loader:
+        images = batch["image"].to(device)
+        nums = batch["nums"].to(device)                 # (B, 5)
+        item_tokens = batch["item_tokens"].to(device)   # (B, L)
+        optimizer.zero_grad()
+        out = model(images, item_tokens[:, :-1])
+        loss_num = criterion_num(out["nums"], nums)
+        loss_item = criterion_item(
+            out["item_logits"].reshape(-1, out["item_logits"].size(-1)),
+            item_tokens[:, 1:].reshape(-1),
+        )
+        loss = loss_num + loss_item
+        loss.backward()
+        optimizer.step()
+        running += loss.item() * images.size(0)
+        n += images.size(0)
+    return running / max(n, 1)
+
+
+@torch.no_grad()
+def evaluate(model, loader, item_vocab, cfg, device):
+    model.eval().to(device)
+    predictor = lambda imgs: model.predict_meal(imgs, item_vocab.decode)
+    return evaluate_meal_model(predictor, loader, cfg, device)
+
+
+def main() -> None:
+    args = parse_args()
+    cfg = load_config(args.config)
+    set_seed(cfg.seed)
+    device = get_device() if cfg.device == "auto" else torch.device(cfg.device)
+    log = setup_logging("logs", cfg.exp_name)
+
+    loaders, item_vocab = build_meal_dataloaders(cfg)
+    log.info(
+        f"item 词表大小={len(item_vocab)}；数据量 "
+        f"train={len(loaders['train'].dataset)} "
+        f"val={len(loaders['val'].dataset)} "
+        f"test={len(loaders['test'].dataset)}"
+    )
+
+    model = build_task2_model(cfg, item_vocab_size=len(item_vocab)).to(device)
+    optimizer = Adam(model.parameters(), lr=cfg.lr, weight_decay=cfg.weight_decay)
+    criterion_num = nn.MSELoss()
+    criterion_item = nn.CrossEntropyLoss(ignore_index=item_vocab.pad_idx)
+
+    Path(args.ckpt_dir).mkdir(parents=True, exist_ok=True)
+    best_val = None
+    for epoch in range(1, cfg.epochs + 1):
+        loss = train_one_epoch(
+            model, loaders["train"], optimizer, criterion_num, criterion_item, device, log
+        )
+        log.info(f"[epoch {epoch}/{cfg.epochs}] train_loss={loss:.4f}")
+        scores = evaluate(model, loaders["val"], item_vocab, cfg, device)
+        log.info(f"[epoch {epoch}] val={scores}")
+        # 以数值 MSE 均值作为保存判据（越小越好）
+        val_mse = scores.get("numeric_mse_mean", float("inf"))
+        if best_val is None or val_mse < best_val:
+            best_val = val_mse
+            torch.save(model.state_dict(), f"{args.ckpt_dir}/best.pt")
+        torch.save(model.state_dict(), f"{args.ckpt_dir}/epoch_{epoch}.pt")
+
+    test_scores = evaluate(model, loaders["test"], item_vocab, cfg, device)
+    log.info(f"[test] {test_scores}")
+
+
+if __name__ == "__main__":
+    main()

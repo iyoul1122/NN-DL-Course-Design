@@ -1,0 +1,28 @@
+# 任务一：CNN(ResNet 整体表示) + GRU 解码（模型1）
+exp_name: task1_cnn_gru
+seed: 42
+device: auto                      # 'auto' | 'cuda' | 'cpu'
+
+# data_root 下需含 annotations.json 与 images/（运行脚本时 cwd=code/）
+data_root: "."
+batch_size: 64
+num_workers: 4
+max_caption_len: 32              # Caption 截断/填充长度
+
+model_type: cnn_gru              # cnn_gru -> GlobalEncoder + GRUDecoder
+embed_dim: 512                   # 词/特征嵌入维度
+vocab_size: 0                    # 由词表构建回填
+
+lr: 0.0001
+epochs: 30
+teacher_forcing_ratio: 1.0       # 1.0=纯 Teacher Forcing，<1 混合自回归
+weight_decay: 0.0
+
+max_len: 30                      # 生成最大长度
+beam_size: 3                     # 1=贪心，>1=束搜索
+
+# 评测指标（作业要求的前三个，无需 Java）
+metrics:
+  - BLEU
+  - METEOR
+  - ROUGE-L
