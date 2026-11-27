@@ -1,6 +1,7 @@
 """Transformer 解码器：模型3（网格表示 + Transformer 编码器 + 解码器）使用。
 
-masked self-attention + 对 SequenceEncoder.memory 的 cross-attention。
+masked self-attention + 对 SequenceEncoder.memory 的 cross-attention；
+词嵌入与输出投影在本类内完成，Transformer 主干在 models.modules。
 训练 Teacher Forcing；推理贪心解码（beam 搜索在 training/decode 步补充）。
 """
 from __future__ import annotations
@@ -10,6 +11,7 @@ import torch.nn as nn
 
 from models.base import CaptionDecoder
 from models.modules import PositionalEncoding
+from models.modules import TransformerDecoder as TransformerDecoderCore
 
 
 class TransformerDecoder(CaptionDecoder):
@@ -18,10 +20,10 @@ class TransformerDecoder(CaptionDecoder):
         super().__init__()
         self.embedding = nn.Embedding(vocab_size, d_model)
         self.pos_enc = PositionalEncoding(d_model, dropout=dropout)
-        layer = nn.TransformerDecoderLayer(
-            d_model, nhead, dim_feedforward, dropout, batch_first=True
+        # 解码器主干（别名导入，避免与本文件的 TransformerDecoder 类同名）
+        self.decoder = TransformerDecoderCore(
+            d_model, nhead, num_layers, dim_feedforward, dropout
         )
-        self.decoder = nn.TransformerDecoder(layer, num_layers)
         self.fc = nn.Linear(d_model, vocab_size)
         self.d_model = d_model
 

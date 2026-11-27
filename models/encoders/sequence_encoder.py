@@ -9,7 +9,7 @@ import torch.nn as nn
 
 from models.backbones.cnn_backbone import CNNBackbone
 from models.base import ImageEncoder
-from models.modules import PositionalEncoding
+from models.modules import PositionalEncoding, TransformerEncoder
 
 
 class SequenceEncoder(ImageEncoder):
@@ -20,10 +20,9 @@ class SequenceEncoder(ImageEncoder):
         self.backbone = backbone or CNNBackbone(arch=arch, pretrained=pretrained)
         self.input_proj = nn.Linear(self.backbone.out_dim, d_model)
         self.pos_enc = PositionalEncoding(d_model, dropout=dropout)
-        layer = nn.TransformerEncoderLayer(
-            d_model, nhead, dim_feedforward, dropout, batch_first=True
+        self.encoder = TransformerEncoder(
+            d_model, nhead, num_layers, dim_feedforward, dropout
         )
-        self.encoder = nn.TransformerEncoder(layer, num_layers)
         self.d_model = d_model
 
     def forward(self, images: torch.Tensor, mode: str = "grid") -> dict:
