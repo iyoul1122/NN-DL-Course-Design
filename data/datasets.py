@@ -25,14 +25,21 @@ from data.vocab import Vocabulary, tokenize
 
 
 class Food500CapDataset(CaptioningDataset):
-    """Food-500 Cap 数据集。遵循预处理格式契约，返回统一 dict。"""
+    """Food-500 Cap 数据集。遵循预处理格式契约，返回统一 dict。
+
+    caption_mode: 返回哪种格式。None（默认）时按 split 自动判断：
+      train -> 训练格式（image + caption）；val/test -> 评测格式（reference 全部参考句）。
+    显式传 True 时即使 split="val" 也返回训练格式 —— 用于验证集损失监控
+    （调度器 / 早停 / best 模型选择需要 caption，指标评测则用评测格式的 loader）。
+    """
 
     def __init__(self, image_root, ann_file, vocab: Vocabulary, split: str = "train",
-                 transform=None, max_len: int = 32):
+                 transform=None, max_len: int = 32, caption_mode: bool | None = None):
         self.image_root = Path(image_root)
         self.vocab = vocab
         self.split = split
-        self.transform = transform or get_image_transform(train=(split == "train"))
+        self.caption_mode = (split == "train") if caption_mode is None else bool(caption_mode)
+        self.transform = transform or get_image_transform(train=self.caption_mode)
         self.max_len = max_len
         with open(ann_file, "r", encoding="utf-8") as f:
             records = json.load(f)
@@ -50,7 +57,7 @@ class Food500CapDataset(CaptioningDataset):
         rec = self.records[idx]
         image = self._load_image(rec["file_name"])
         captions = rec["captions"]
-        if self.split == "train":
+        if self.caption_mode:
             # 训练：随机抽一句做 Teacher Forcing，首尾加 <bos>/<eos>
             cap = captions[torch.randint(len(captions), ()).item()]
             toks = [self.vocab.bos_idx] + self.vocab.encode(tokenize(cap))

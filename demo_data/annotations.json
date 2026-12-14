@@ -1,0 +1,1922 @@
+[
+ {
+  "id": 0,
+  "file_name": "00000.jpg",
+  "split": "test",
+  "captions": [
+   "a white table with a round plate holding cake and sesame seeds"
+  ]
+ },
+ {
+  "id": 1,
+  "file_name": "00001.jpg",
+  "split": "test",
+  "captions": [
+   "a blue table with a square plate holding cake and sesame seeds"
+  ]
+ },
+ {
+  "id": 2,
+  "file_name": "00002.jpg",
+  "split": "test",
+  "captions": [
+   "a green table with a round plate holding soup and sesame seeds"
+  ]
+ },
+ {
+  "id": 3,
+  "file_name": "00003.jpg",
+  "split": "test",
+  "captions": [
+   "salad served on a round plate over a red table with red peppers"
+  ]
+ },
+ {
+  "id": 4,
+  "file_name": "00004.jpg",
+  "split": "test",
+  "captions": [
+   "dumplings served on a round plate over a blue table with sesame seeds"
+  ]
+ },
+ {
+  "id": 5,
+  "file_name": "00005.jpg",
+  "split": "test",
+  "captions": [
+   "salad served on a oval plate over a yellow table with red peppers"
+  ]
+ },
+ {
+  "id": 6,
+  "file_name": "00006.jpg",
+  "split": "test",
+  "captions": [
+   "a square plate of bread on a white table, garnished with red peppers"
+  ]
+ },
+ {
+  "id": 7,
+  "file_name": "00007.jpg",
+  "split": "test",
+  "captions": [
+   "a round plate of pizza on a blue table, garnished with red peppers"
+  ]
+ },
+ {
+  "id": 8,
+  "file_name": "00008.jpg",
+  "split": "test",
+  "captions": [
+   "bread served on a round plate over a white table with green onions"
+  ]
+ },
+ {
+  "id": 9,
+  "file_name": "00009.jpg",
+  "split": "test",
+  "captions": [
+   "a black table with a oval plate holding dumplings and red peppers"
+  ]
+ },
+ {
+  "id": 10,
+  "file_name": "00010.jpg",
+  "split": "test",
+  "captions": [
+   "a blue table with a square plate holding pizza and cheese"
+  ]
+ },
+ {
+  "id": 11,
+  "file_name": "00011.jpg",
+  "split": "test",
+  "captions": [
+   "a blue table with a round plate holding bread and red peppers"
+  ]
+ },
+ {
+  "id": 12,
+  "file_name": "00012.jpg",
+  "split": "test",
+  "captions": [
+   "a oval plate of bread on a green table, garnished with cheese"
+  ]
+ },
+ {
+  "id": 13,
+  "file_name": "00013.jpg",
+  "split": "test",
+  "captions": [
+   "a square plate of dumplings on a white table, garnished with green onions"
+  ]
+ },
+ {
+  "id": 14,
+  "file_name": "00014.jpg",
+  "split": "test",
+  "captions": [
+   "a blue table with a oval plate holding salad and red peppers"
+  ]
+ },
+ {
+  "id": 15,
+  "file_name": "00015.jpg",
+  "split": "test",
+  "captions": [
+   "a round plate of soup on a white table, garnished with green onions"
+  ]
+ },
+ {
+  "id": 16,
+  "file_name": "00016.jpg",
+  "split": "test",
+  "captions": [
+   "a yellow table with a square plate holding bread and green onions"
+  ]
+ },
+ {
+  "id": 17,
+  "file_name": "00017.jpg",
+  "split": "test",
+  "captions": [
+   "a yellow table with a square plate holding bread and red peppers"
+  ]
+ },
+ {
+  "id": 18,
+  "file_name": "00018.jpg",
+  "split": "test",
+  "captions": [
+   "pizza served on a round plate over a white table with sesame seeds"
+  ]
+ },
+ {
+  "id": 19,
+  "file_name": "00019.jpg",
+  "split": "val",
+  "captions": [
+   "a round plate of cake on a red table, garnished with red peppers"
+  ]
+ },
+ {
+  "id": 20,
+  "file_name": "00020.jpg",
+  "split": "val",
+  "captions": [
+   "pizza served on a oval plate over a black table with green onions"
+  ]
+ },
+ {
+  "id": 21,
+  "file_name": "00021.jpg",
+  "split": "val",
+  "captions": [
+   "a square plate of dumplings on a red table, garnished with red peppers"
+  ]
+ },
+ {
+  "id": 22,
+  "file_name": "00022.jpg",
+  "split": "val",
+  "captions": [
+   "a green table with a square plate holding bread and red peppers"
+  ]
+ },
+ {
+  "id": 23,
+  "file_name": "00023.jpg",
+  "split": "val",
+  "captions": [
+   "a blue table with a oval plate holding bread and green onions"
+  ]
+ },
+ {
+  "id": 24,
+  "file_name": "00024.jpg",
+  "split": "val",
+  "captions": [
+   "a blue table with a square plate holding cake and red peppers"
+  ]
+ },
+ {
+  "id": 25,
+  "file_name": "00025.jpg",
+  "split": "val",
+  "captions": [
+   "a oval plate of cake on a white table, garnished with cheese"
+  ]
+ },
+ {
+  "id": 26,
+  "file_name": "00026.jpg",
+  "split": "val",
+  "captions": [
+   "a round plate of soup on a black table, garnished with red peppers"
+  ]
+ },
+ {
+  "id": 27,
+  "file_name": "00027.jpg",
+  "split": "val",
+  "captions": [
+   "a oval plate of dumplings on a green table, garnished with red peppers"
+  ]
+ },
+ {
+  "id": 28,
+  "file_name": "00028.jpg",
+  "split": "val",
+  "captions": [
+   "a oval plate of salad on a white table, garnished with green onions"
+  ]
+ },
+ {
+  "id": 29,
+  "file_name": "00029.jpg",
+  "split": "val",
+  "captions": [
+   "a oval plate of soup on a yellow table, garnished with cheese"
+  ]
+ },
+ {
+  "id": 30,
+  "file_name": "00030.jpg",
+  "split": "val",
+  "captions": [
+   "pizza served on a square plate over a red table with sesame seeds"
+  ]
+ },
+ {
+  "id": 31,
+  "file_name": "00031.jpg",
+  "split": "val",
+  "captions": [
+   "a yellow table with a round plate holding pizza and green onions"
+  ]
+ },
+ {
+  "id": 32,
+  "file_name": "00032.jpg",
+  "split": "val",
+  "captions": [
+   "a green table with a round plate holding dumplings and cheese"
+  ]
+ },
+ {
+  "id": 33,
+  "file_name": "00033.jpg",
+  "split": "val",
+  "captions": [
+   "a square plate of cake on a black table, garnished with cheese"
+  ]
+ },
+ {
+  "id": 34,
+  "file_name": "00034.jpg",
+  "split": "val",
+  "captions": [
+   "a green table with a round plate holding salad and sesame seeds"
+  ]
+ },
+ {
+  "id": 35,
+  "file_name": "00035.jpg",
+  "split": "val",
+  "captions": [
+   "a oval plate of dumplings on a yellow table, garnished with green onions"
+  ]
+ },
+ {
+  "id": 36,
+  "file_name": "00036.jpg",
+  "split": "val",
+  "captions": [
+   "a oval plate of salad on a red table, garnished with red peppers"
+  ]
+ },
+ {
+  "id": 37,
+  "file_name": "00037.jpg",
+  "split": "val",
+  "captions": [
+   "cake served on a square plate over a red table with green onions"
+  ]
+ },
+ {
+  "id": 38,
+  "file_name": "00038.jpg",
+  "split": "train",
+  "captions": [
+   "a oval plate of salad on a red table, garnished with cheese"
+  ]
+ },
+ {
+  "id": 39,
+  "file_name": "00039.jpg",
+  "split": "train",
+  "captions": [
+   "soup served on a square plate over a blue table with green onions"
+  ]
+ },
+ {
+  "id": 40,
+  "file_name": "00040.jpg",
+  "split": "train",
+  "captions": [
+   "dumplings served on a oval plate over a red table with green onions"
+  ]
+ },
+ {
+  "id": 41,
+  "file_name": "00041.jpg",
+  "split": "train",
+  "captions": [
+   "dumplings served on a square plate over a blue table with red peppers"
+  ]
+ },
+ {
+  "id": 42,
+  "file_name": "00042.jpg",
+  "split": "train",
+  "captions": [
+   "salad served on a round plate over a red table with sesame seeds"
+  ]
+ },
+ {
+  "id": 43,
+  "file_name": "00043.jpg",
+  "split": "train",
+  "captions": [
+   "a black table with a square plate holding bread and green onions"
+  ]
+ },
+ {
+  "id": 44,
+  "file_name": "00044.jpg",
+  "split": "train",
+  "captions": [
+   "a round plate of soup on a black table, garnished with sesame seeds"
+  ]
+ },
+ {
+  "id": 45,
+  "file_name": "00045.jpg",
+  "split": "train",
+  "captions": [
+   "a blue table with a oval plate holding bread and cheese"
+  ]
+ },
+ {
+  "id": 46,
+  "file_name": "00046.jpg",
+  "split": "train",
+  "captions": [
+   "pizza served on a oval plate over a yellow table with green onions"
+  ]
+ },
+ {
+  "id": 47,
+  "file_name": "00047.jpg",
+  "split": "train",
+  "captions": [
+   "a black table with a round plate holding pizza and green onions"
+  ]
+ },
+ {
+  "id": 48,
+  "file_name": "00048.jpg",
+  "split": "train",
+  "captions": [
+   "a red table with a round plate holding bread and red peppers"
+  ]
+ },
+ {
+  "id": 49,
+  "file_name": "00049.jpg",
+  "split": "train",
+  "captions": [
+   "a blue table with a oval plate holding salad and green onions"
+  ]
+ },
+ {
+  "id": 50,
+  "file_name": "00050.jpg",
+  "split": "train",
+  "captions": [
+   "soup served on a square plate over a blue table with sesame seeds"
+  ]
+ },
+ {
+  "id": 51,
+  "file_name": "00051.jpg",
+  "split": "train",
+  "captions": [
+   "salad served on a square plate over a black table with cheese"
+  ]
+ },
+ {
+  "id": 52,
+  "file_name": "00052.jpg",
+  "split": "train",
+  "captions": [
+   "a oval plate of cake on a white table, garnished with red peppers"
+  ]
+ },
+ {
+  "id": 53,
+  "file_name": "00053.jpg",
+  "split": "train",
+  "captions": [
+   "a yellow table with a oval plate holding cake and red peppers"
+  ]
+ },
+ {
+  "id": 54,
+  "file_name": "00054.jpg",
+  "split": "train",
+  "captions": [
+   "a yellow table with a square plate holding dumplings and sesame seeds"
+  ]
+ },
+ {
+  "id": 55,
+  "file_name": "00055.jpg",
+  "split": "train",
+  "captions": [
+   "a black table with a round plate holding salad and cheese"
+  ]
+ },
+ {
+  "id": 56,
+  "file_name": "00056.jpg",
+  "split": "train",
+  "captions": [
+   "a white table with a square plate holding salad and cheese"
+  ]
+ },
+ {
+  "id": 57,
+  "file_name": "00057.jpg",
+  "split": "train",
+  "captions": [
+   "a white table with a round plate holding salad and sesame seeds"
+  ]
+ },
+ {
+  "id": 58,
+  "file_name": "00058.jpg",
+  "split": "train",
+  "captions": [
+   "a round plate of cake on a red table, garnished with sesame seeds"
+  ]
+ },
+ {
+  "id": 59,
+  "file_name": "00059.jpg",
+  "split": "train",
+  "captions": [
+   "a black table with a round plate holding salad and red peppers"
+  ]
+ },
+ {
+  "id": 60,
+  "file_name": "00060.jpg",
+  "split": "train",
+  "captions": [
+   "a round plate of soup on a white table, garnished with sesame seeds"
+  ]
+ },
+ {
+  "id": 61,
+  "file_name": "00061.jpg",
+  "split": "train",
+  "captions": [
+   "cake served on a oval plate over a green table with green onions"
+  ]
+ },
+ {
+  "id": 62,
+  "file_name": "00062.jpg",
+  "split": "train",
+  "captions": [
+   "a red table with a oval plate holding bread and cheese"
+  ]
+ },
+ {
+  "id": 63,
+  "file_name": "00063.jpg",
+  "split": "train",
+  "captions": [
+   "dumplings served on a square plate over a green table with cheese"
+  ]
+ },
+ {
+  "id": 64,
+  "file_name": "00064.jpg",
+  "split": "train",
+  "captions": [
+   "a yellow table with a square plate holding soup and green onions"
+  ]
+ },
+ {
+  "id": 65,
+  "file_name": "00065.jpg",
+  "split": "train",
+  "captions": [
+   "a square plate of soup on a white table, garnished with green onions"
+  ]
+ },
+ {
+  "id": 66,
+  "file_name": "00066.jpg",
+  "split": "train",
+  "captions": [
+   "pizza served on a square plate over a red table with red peppers"
+  ]
+ },
+ {
+  "id": 67,
+  "file_name": "00067.jpg",
+  "split": "train",
+  "captions": [
+   "a round plate of salad on a yellow table, garnished with red peppers"
+  ]
+ },
+ {
+  "id": 68,
+  "file_name": "00068.jpg",
+  "split": "train",
+  "captions": [
+   "a round plate of pizza on a red table, garnished with red peppers"
+  ]
+ },
+ {
+  "id": 69,
+  "file_name": "00069.jpg",
+  "split": "train",
+  "captions": [
+   "a black table with a round plate holding bread and cheese"
+  ]
+ },
+ {
+  "id": 70,
+  "file_name": "00070.jpg",
+  "split": "train",
+  "captions": [
+   "a square plate of cake on a green table, garnished with green onions"
+  ]
+ },
+ {
+  "id": 71,
+  "file_name": "00071.jpg",
+  "split": "train",
+  "captions": [
+   "salad served on a square plate over a red table with green onions"
+  ]
+ },
+ {
+  "id": 72,
+  "file_name": "00072.jpg",
+  "split": "train",
+  "captions": [
+   "a green table with a oval plate holding salad and sesame seeds"
+  ]
+ },
+ {
+  "id": 73,
+  "file_name": "00073.jpg",
+  "split": "train",
+  "captions": [
+   "a round plate of salad on a blue table, garnished with cheese"
+  ]
+ },
+ {
+  "id": 74,
+  "file_name": "00074.jpg",
+  "split": "train",
+  "captions": [
+   "bread served on a round plate over a yellow table with sesame seeds"
+  ]
+ },
+ {
+  "id": 75,
+  "file_name": "00075.jpg",
+  "split": "train",
+  "captions": [
+   "dumplings served on a round plate over a blue table with green onions"
+  ]
+ },
+ {
+  "id": 76,
+  "file_name": "00076.jpg",
+  "split": "train",
+  "captions": [
+   "a blue table with a oval plate holding dumplings and sesame seeds"
+  ]
+ },
+ {
+  "id": 77,
+  "file_name": "00077.jpg",
+  "split": "train",
+  "captions": [
+   "a round plate of dumplings on a white table, garnished with sesame seeds"
+  ]
+ },
+ {
+  "id": 78,
+  "file_name": "00078.jpg",
+  "split": "train",
+  "captions": [
+   "a white table with a square plate holding pizza and cheese"
+  ]
+ },
+ {
+  "id": 79,
+  "file_name": "00079.jpg",
+  "split": "train",
+  "captions": [
+   "a oval plate of soup on a yellow table, garnished with green onions"
+  ]
+ },
+ {
+  "id": 80,
+  "file_name": "00080.jpg",
+  "split": "train",
+  "captions": [
+   "a oval plate of salad on a white table, garnished with cheese"
+  ]
+ },
+ {
+  "id": 81,
+  "file_name": "00081.jpg",
+  "split": "train",
+  "captions": [
+   "a round plate of dumplings on a black table, garnished with cheese"
+  ]
+ },
+ {
+  "id": 82,
+  "file_name": "00082.jpg",
+  "split": "train",
+  "captions": [
+   "a green table with a round plate holding soup and red peppers"
+  ]
+ },
+ {
+  "id": 83,
+  "file_name": "00083.jpg",
+  "split": "train",
+  "captions": [
+   "a blue table with a square plate holding cake and cheese"
+  ]
+ },
+ {
+  "id": 84,
+  "file_name": "00084.jpg",
+  "split": "train",
+  "captions": [
+   "a green table with a round plate holding soup and cheese"
+  ]
+ },
+ {
+  "id": 85,
+  "file_name": "00085.jpg",
+  "split": "train",
+  "captions": [
+   "a blue table with a oval plate holding soup and cheese"
+  ]
+ },
+ {
+  "id": 86,
+  "file_name": "00086.jpg",
+  "split": "train",
+  "captions": [
+   "a round plate of soup on a white table, garnished with red peppers"
+  ]
+ },
+ {
+  "id": 87,
+  "file_name": "00087.jpg",
+  "split": "train",
+  "captions": [
+   "a black table with a round plate holding bread and green onions"
+  ]
+ },
+ {
+  "id": 88,
+  "file_name": "00088.jpg",
+  "split": "train",
+  "captions": [
+   "cake served on a oval plate over a green table with sesame seeds"
+  ]
+ },
+ {
+  "id": 89,
+  "file_name": "00089.jpg",
+  "split": "train",
+  "captions": [
+   "soup served on a square plate over a green table with green onions"
+  ]
+ },
+ {
+  "id": 90,
+  "file_name": "00090.jpg",
+  "split": "train",
+  "captions": [
+   "a oval plate of pizza on a white table, garnished with cheese"
+  ]
+ },
+ {
+  "id": 91,
+  "file_name": "00091.jpg",
+  "split": "train",
+  "captions": [
+   "soup served on a oval plate over a red table with cheese"
+  ]
+ },
+ {
+  "id": 92,
+  "file_name": "00092.jpg",
+  "split": "train",
+  "captions": [
+   "a square plate of cake on a yellow table, garnished with cheese"
+  ]
+ },
+ {
+  "id": 93,
+  "file_name": "00093.jpg",
+  "split": "train",
+  "captions": [
+   "a square plate of cake on a yellow table, garnished with green onions"
+  ]
+ },
+ {
+  "id": 94,
+  "file_name": "00094.jpg",
+  "split": "train",
+  "captions": [
+   "soup served on a round plate over a blue table with green onions"
+  ]
+ },
+ {
+  "id": 95,
+  "file_name": "00095.jpg",
+  "split": "train",
+  "captions": [
+   "a blue table with a oval plate holding salad and cheese"
+  ]
+ },
+ {
+  "id": 96,
+  "file_name": "00096.jpg",
+  "split": "train",
+  "captions": [
+   "a green table with a round plate holding salad and cheese"
+  ]
+ },
+ {
+  "id": 97,
+  "file_name": "00097.jpg",
+  "split": "train",
+  "captions": [
+   "a red table with a oval plate holding bread and sesame seeds"
+  ]
+ },
+ {
+  "id": 98,
+  "file_name": "00098.jpg",
+  "split": "train",
+  "captions": [
+   "a square plate of cake on a green table, garnished with sesame seeds"
+  ]
+ },
+ {
+  "id": 99,
+  "file_name": "00099.jpg",
+  "split": "train",
+  "captions": [
+   "a yellow table with a round plate holding pizza and cheese"
+  ]
+ },
+ {
+  "id": 100,
+  "file_name": "00100.jpg",
+  "split": "train",
+  "captions": [
+   "a red table with a round plate holding soup and red peppers"
+  ]
+ },
+ {
+  "id": 101,
+  "file_name": "00101.jpg",
+  "split": "train",
+  "captions": [
+   "pizza served on a square plate over a red table with cheese"
+  ]
+ },
+ {
+  "id": 102,
+  "file_name": "00102.jpg",
+  "split": "train",
+  "captions": [
+   "a square plate of soup on a white table, garnished with cheese"
+  ]
+ },
+ {
+  "id": 103,
+  "file_name": "00103.jpg",
+  "split": "train",
+  "captions": [
+   "a yellow table with a square plate holding dumplings and red peppers"
+  ]
+ },
+ {
+  "id": 104,
+  "file_name": "00104.jpg",
+  "split": "train",
+  "captions": [
+   "soup served on a oval plate over a black table with sesame seeds"
+  ]
+ },
+ {
+  "id": 105,
+  "file_name": "00105.jpg",
+  "split": "train",
+  "captions": [
+   "salad served on a square plate over a red table with cheese"
+  ]
+ },
+ {
+  "id": 106,
+  "file_name": "00106.jpg",
+  "split": "train",
+  "captions": [
+   "a square plate of bread on a red table, garnished with sesame seeds"
+  ]
+ },
+ {
+  "id": 107,
+  "file_name": "00107.jpg",
+  "split": "train",
+  "captions": [
+   "a square plate of soup on a red table, garnished with green onions"
+  ]
+ },
+ {
+  "id": 108,
+  "file_name": "00108.jpg",
+  "split": "train",
+  "captions": [
+   "a blue table with a square plate holding pizza and red peppers"
+  ]
+ },
+ {
+  "id": 109,
+  "file_name": "00109.jpg",
+  "split": "train",
+  "captions": [
+   "a square plate of salad on a green table, garnished with cheese"
+  ]
+ },
+ {
+  "id": 110,
+  "file_name": "00110.jpg",
+  "split": "train",
+  "captions": [
+   "a black table with a oval plate holding salad and sesame seeds"
+  ]
+ },
+ {
+  "id": 111,
+  "file_name": "00111.jpg",
+  "split": "train",
+  "captions": [
+   "a round plate of cake on a blue table, garnished with sesame seeds"
+  ]
+ },
+ {
+  "id": 112,
+  "file_name": "00112.jpg",
+  "split": "train",
+  "captions": [
+   "soup served on a oval plate over a red table with green onions"
+  ]
+ },
+ {
+  "id": 113,
+  "file_name": "00113.jpg",
+  "split": "train",
+  "captions": [
+   "a black table with a round plate holding pizza and sesame seeds"
+  ]
+ },
+ {
+  "id": 114,
+  "file_name": "00114.jpg",
+  "split": "train",
+  "captions": [
+   "a green table with a square plate holding bread and sesame seeds"
+  ]
+ },
+ {
+  "id": 115,
+  "file_name": "00115.jpg",
+  "split": "train",
+  "captions": [
+   "a green table with a round plate holding bread and red peppers"
+  ]
+ },
+ {
+  "id": 116,
+  "file_name": "00116.jpg",
+  "split": "train",
+  "captions": [
+   "a black table with a oval plate holding cake and cheese"
+  ]
+ },
+ {
+  "id": 117,
+  "file_name": "00117.jpg",
+  "split": "train",
+  "captions": [
+   "salad served on a square plate over a black table with green onions"
+  ]
+ },
+ {
+  "id": 118,
+  "file_name": "00118.jpg",
+  "split": "train",
+  "captions": [
+   "bread served on a oval plate over a yellow table with green onions"
+  ]
+ },
+ {
+  "id": 119,
+  "file_name": "00119.jpg",
+  "split": "train",
+  "captions": [
+   "a round plate of salad on a blue table, garnished with green onions"
+  ]
+ },
+ {
+  "id": 120,
+  "file_name": "00120.jpg",
+  "split": "train",
+  "captions": [
+   "a yellow table with a square plate holding dumplings and green onions"
+  ]
+ },
+ {
+  "id": 121,
+  "file_name": "00121.jpg",
+  "split": "train",
+  "captions": [
+   "bread served on a square plate over a blue table with green onions"
+  ]
+ },
+ {
+  "id": 122,
+  "file_name": "00122.jpg",
+  "split": "train",
+  "captions": [
+   "a blue table with a round plate holding bread and cheese"
+  ]
+ },
+ {
+  "id": 123,
+  "file_name": "00123.jpg",
+  "split": "train",
+  "captions": [
+   "a yellow table with a square plate holding pizza and cheese"
+  ]
+ },
+ {
+  "id": 124,
+  "file_name": "00124.jpg",
+  "split": "train",
+  "captions": [
+   "a oval plate of soup on a green table, garnished with red peppers"
+  ]
+ },
+ {
+  "id": 125,
+  "file_name": "00125.jpg",
+  "split": "train",
+  "captions": [
+   "a square plate of pizza on a black table, garnished with green onions"
+  ]
+ },
+ {
+  "id": 126,
+  "file_name": "00126.jpg",
+  "split": "train",
+  "captions": [
+   "a yellow table with a square plate holding bread and cheese"
+  ]
+ },
+ {
+  "id": 127,
+  "file_name": "00127.jpg",
+  "split": "train",
+  "captions": [
+   "a round plate of cake on a blue table, garnished with green onions"
+  ]
+ },
+ {
+  "id": 128,
+  "file_name": "00128.jpg",
+  "split": "train",
+  "captions": [
+   "a black table with a oval plate holding salad and green onions"
+  ]
+ },
+ {
+  "id": 129,
+  "file_name": "00129.jpg",
+  "split": "train",
+  "captions": [
+   "a square plate of bread on a red table, garnished with green onions"
+  ]
+ },
+ {
+  "id": 130,
+  "file_name": "00130.jpg",
+  "split": "train",
+  "captions": [
+   "a round plate of cake on a green table, garnished with sesame seeds"
+  ]
+ },
+ {
+  "id": 131,
+  "file_name": "00131.jpg",
+  "split": "train",
+  "captions": [
+   "a red table with a round plate holding soup and green onions"
+  ]
+ },
+ {
+  "id": 132,
+  "file_name": "00132.jpg",
+  "split": "train",
+  "captions": [
+   "salad served on a round plate over a red table with cheese"
+  ]
+ },
+ {
+  "id": 133,
+  "file_name": "00133.jpg",
+  "split": "train",
+  "captions": [
+   "a black table with a square plate holding bread and cheese"
+  ]
+ },
+ {
+  "id": 134,
+  "file_name": "00134.jpg",
+  "split": "train",
+  "captions": [
+   "a oval plate of salad on a white table, garnished with sesame seeds"
+  ]
+ },
+ {
+  "id": 135,
+  "file_name": "00135.jpg",
+  "split": "train",
+  "captions": [
+   "a white table with a square plate holding salad and red peppers"
+  ]
+ },
+ {
+  "id": 136,
+  "file_name": "00136.jpg",
+  "split": "train",
+  "captions": [
+   "salad served on a oval plate over a yellow table with sesame seeds"
+  ]
+ },
+ {
+  "id": 137,
+  "file_name": "00137.jpg",
+  "split": "train",
+  "captions": [
+   "dumplings served on a square plate over a blue table with cheese"
+  ]
+ },
+ {
+  "id": 138,
+  "file_name": "00138.jpg",
+  "split": "train",
+  "captions": [
+   "a round plate of dumplings on a white table, garnished with green onions"
+  ]
+ },
+ {
+  "id": 139,
+  "file_name": "00139.jpg",
+  "split": "train",
+  "captions": [
+   "bread served on a round plate over a white table with red peppers"
+  ]
+ },
+ {
+  "id": 140,
+  "file_name": "00140.jpg",
+  "split": "train",
+  "captions": [
+   "a yellow table with a round plate holding pizza and red peppers"
+  ]
+ },
+ {
+  "id": 141,
+  "file_name": "00141.jpg",
+  "split": "train",
+  "captions": [
+   "dumplings served on a square plate over a blue table with green onions"
+  ]
+ },
+ {
+  "id": 142,
+  "file_name": "00142.jpg",
+  "split": "train",
+  "captions": [
+   "a round plate of salad on a yellow table, garnished with sesame seeds"
+  ]
+ },
+ {
+  "id": 143,
+  "file_name": "00143.jpg",
+  "split": "train",
+  "captions": [
+   "a square plate of cake on a green table, garnished with red peppers"
+  ]
+ },
+ {
+  "id": 144,
+  "file_name": "00144.jpg",
+  "split": "train",
+  "captions": [
+   "a blue table with a oval plate holding cake and sesame seeds"
+  ]
+ },
+ {
+  "id": 145,
+  "file_name": "00145.jpg",
+  "split": "train",
+  "captions": [
+   "a white table with a round plate holding cake and green onions"
+  ]
+ },
+ {
+  "id": 146,
+  "file_name": "00146.jpg",
+  "split": "train",
+  "captions": [
+   "dumplings served on a round plate over a blue table with red peppers"
+  ]
+ },
+ {
+  "id": 147,
+  "file_name": "00147.jpg",
+  "split": "train",
+  "captions": [
+   "cake served on a square plate over a white table with cheese"
+  ]
+ },
+ {
+  "id": 148,
+  "file_name": "00148.jpg",
+  "split": "train",
+  "captions": [
+   "a oval plate of bread on a green table, garnished with green onions"
+  ]
+ },
+ {
+  "id": 149,
+  "file_name": "00149.jpg",
+  "split": "train",
+  "captions": [
+   "a round plate of cake on a blue table, garnished with cheese"
+  ]
+ },
+ {
+  "id": 150,
+  "file_name": "00150.jpg",
+  "split": "train",
+  "captions": [
+   "a white table with a oval plate holding bread and green onions"
+  ]
+ },
+ {
+  "id": 151,
+  "file_name": "00151.jpg",
+  "split": "train",
+  "captions": [
+   "dumplings served on a round plate over a yellow table with sesame seeds"
+  ]
+ },
+ {
+  "id": 152,
+  "file_name": "00152.jpg",
+  "split": "train",
+  "captions": [
+   "a red table with a oval plate holding pizza and cheese"
+  ]
+ },
+ {
+  "id": 153,
+  "file_name": "00153.jpg",
+  "split": "train",
+  "captions": [
+   "a round plate of dumplings on a white table, garnished with cheese"
+  ]
+ },
+ {
+  "id": 154,
+  "file_name": "00154.jpg",
+  "split": "train",
+  "captions": [
+   "a blue table with a oval plate holding cake and red peppers"
+  ]
+ },
+ {
+  "id": 155,
+  "file_name": "00155.jpg",
+  "split": "train",
+  "captions": [
+   "a round plate of dumplings on a black table, garnished with green onions"
+  ]
+ },
+ {
+  "id": 156,
+  "file_name": "00156.jpg",
+  "split": "train",
+  "captions": [
+   "soup served on a oval plate over a red table with red peppers"
+  ]
+ },
+ {
+  "id": 157,
+  "file_name": "00157.jpg",
+  "split": "train",
+  "captions": [
+   "bread served on a round plate over a yellow table with red peppers"
+  ]
+ },
+ {
+  "id": 158,
+  "file_name": "00158.jpg",
+  "split": "train",
+  "captions": [
+   "soup served on a round plate over a blue table with sesame seeds"
+  ]
+ },
+ {
+  "id": 159,
+  "file_name": "00159.jpg",
+  "split": "train",
+  "captions": [
+   "bread served on a round plate over a yellow table with cheese"
+  ]
+ },
+ {
+  "id": 160,
+  "file_name": "00160.jpg",
+  "split": "train",
+  "captions": [
+   "a black table with a oval plate holding salad and cheese"
+  ]
+ },
+ {
+  "id": 161,
+  "file_name": "00161.jpg",
+  "split": "train",
+  "captions": [
+   "a round plate of cake on a black table, garnished with green onions"
+  ]
+ },
+ {
+  "id": 162,
+  "file_name": "00162.jpg",
+  "split": "train",
+  "captions": [
+   "a square plate of dumplings on a red table, garnished with sesame seeds"
+  ]
+ },
+ {
+  "id": 163,
+  "file_name": "00163.jpg",
+  "split": "train",
+  "captions": [
+   "a square plate of pizza on a black table, garnished with sesame seeds"
+  ]
+ },
+ {
+  "id": 164,
+  "file_name": "00164.jpg",
+  "split": "train",
+  "captions": [
+   "a square plate of pizza on a green table, garnished with cheese"
+  ]
+ },
+ {
+  "id": 165,
+  "file_name": "00165.jpg",
+  "split": "train",
+  "captions": [
+   "a red table with a oval plate holding pizza and sesame seeds"
+  ]
+ },
+ {
+  "id": 166,
+  "file_name": "00166.jpg",
+  "split": "train",
+  "captions": [
+   "dumplings served on a square plate over a green table with green onions"
+  ]
+ },
+ {
+  "id": 167,
+  "file_name": "00167.jpg",
+  "split": "train",
+  "captions": [
+   "a red table with a round plate holding dumplings and sesame seeds"
+  ]
+ },
+ {
+  "id": 168,
+  "file_name": "00168.jpg",
+  "split": "train",
+  "captions": [
+   "bread served on a oval plate over a black table with green onions"
+  ]
+ },
+ {
+  "id": 169,
+  "file_name": "00169.jpg",
+  "split": "train",
+  "captions": [
+   "a black table with a oval plate holding cake and green onions"
+  ]
+ },
+ {
+  "id": 170,
+  "file_name": "00170.jpg",
+  "split": "train",
+  "captions": [
+   "a square plate of bread on a white table, garnished with sesame seeds"
+  ]
+ },
+ {
+  "id": 171,
+  "file_name": "00171.jpg",
+  "split": "train",
+  "captions": [
+   "a oval plate of cake on a white table, garnished with green onions"
+  ]
+ },
+ {
+  "id": 172,
+  "file_name": "00172.jpg",
+  "split": "train",
+  "captions": [
+   "a red table with a round plate holding bread and green onions"
+  ]
+ },
+ {
+  "id": 173,
+  "file_name": "00173.jpg",
+  "split": "train",
+  "captions": [
+   "a black table with a round plate holding pizza and red peppers"
+  ]
+ },
+ {
+  "id": 174,
+  "file_name": "00174.jpg",
+  "split": "train",
+  "captions": [
+   "a round plate of salad on a blue table, garnished with red peppers"
+  ]
+ },
+ {
+  "id": 175,
+  "file_name": "00175.jpg",
+  "split": "train",
+  "captions": [
+   "a blue table with a oval plate holding cake and green onions"
+  ]
+ },
+ {
+  "id": 176,
+  "file_name": "00176.jpg",
+  "split": "train",
+  "captions": [
+   "a red table with a oval plate holding bread and green onions"
+  ]
+ },
+ {
+  "id": 177,
+  "file_name": "00177.jpg",
+  "split": "train",
+  "captions": [
+   "dumplings served on a round plate over a blue table with cheese"
+  ]
+ },
+ {
+  "id": 178,
+  "file_name": "00178.jpg",
+  "split": "train",
+  "captions": [
+   "a round plate of pizza on a blue table, garnished with cheese"
+  ]
+ },
+ {
+  "id": 179,
+  "file_name": "00179.jpg",
+  "split": "train",
+  "captions": [
+   "a round plate of cake on a black table, garnished with sesame seeds"
+  ]
+ },
+ {
+  "id": 180,
+  "file_name": "00180.jpg",
+  "split": "train",
+  "captions": [
+   "a yellow table with a square plate holding salad and sesame seeds"
+  ]
+ },
+ {
+  "id": 181,
+  "file_name": "00181.jpg",
+  "split": "train",
+  "captions": [
+   "a blue table with a round plate holding bread and green onions"
+  ]
+ },
+ {
+  "id": 182,
+  "file_name": "00182.jpg",
+  "split": "train",
+  "captions": [
+   "a round plate of cake on a red table, garnished with cheese"
+  ]
+ },
+ {
+  "id": 183,
+  "file_name": "00183.jpg",
+  "split": "train",
+  "captions": [
+   "a red table with a round plate holding dumplings and cheese"
+  ]
+ },
+ {
+  "id": 184,
+  "file_name": "00184.jpg",
+  "split": "train",
+  "captions": [
+   "cake served on a square plate over a red table with sesame seeds"
+  ]
+ },
+ {
+  "id": 185,
+  "file_name": "00185.jpg",
+  "split": "train",
+  "captions": [
+   "a yellow table with a square plate holding pizza and green onions"
+  ]
+ },
+ {
+  "id": 186,
+  "file_name": "00186.jpg",
+  "split": "train",
+  "captions": [
+   "a round plate of pizza on a blue table, garnished with green onions"
+  ]
+ },
+ {
+  "id": 187,
+  "file_name": "00187.jpg",
+  "split": "train",
+  "captions": [
+   "a black table with a square plate holding soup and sesame seeds"
+  ]
+ },
+ {
+  "id": 188,
+  "file_name": "00188.jpg",
+  "split": "train",
+  "captions": [
+   "soup served on a round plate over a blue table with cheese"
+  ]
+ },
+ {
+  "id": 189,
+  "file_name": "00189.jpg",
+  "split": "train",
+  "captions": [
+   "dumplings served on a square plate over a black table with red peppers"
+  ]
+ },
+ {
+  "id": 190,
+  "file_name": "00190.jpg",
+  "split": "train",
+  "captions": [
+   "a square plate of pizza on a black table, garnished with cheese"
+  ]
+ },
+ {
+  "id": 191,
+  "file_name": "00191.jpg",
+  "split": "train",
+  "captions": [
+   "a white table with a square plate holding pizza and green onions"
+  ]
+ },
+ {
+  "id": 192,
+  "file_name": "00192.jpg",
+  "split": "train",
+  "captions": [
+   "a square plate of soup on a red table, garnished with sesame seeds"
+  ]
+ },
+ {
+  "id": 193,
+  "file_name": "00193.jpg",
+  "split": "train",
+  "captions": [
+   "a red table with a round plate holding dumplings and green onions"
+  ]
+ },
+ {
+  "id": 194,
+  "file_name": "00194.jpg",
+  "split": "train",
+  "captions": [
+   "a blue table with a square plate holding salad and cheese"
+  ]
+ },
+ {
+  "id": 195,
+  "file_name": "00195.jpg",
+  "split": "train",
+  "captions": [
+   "cake served on a oval plate over a green table with red peppers"
+  ]
+ },
+ {
+  "id": 196,
+  "file_name": "00196.jpg",
+  "split": "train",
+  "captions": [
+   "a oval plate of salad on a red table, garnished with green onions"
+  ]
+ },
+ {
+  "id": 197,
+  "file_name": "00197.jpg",
+  "split": "train",
+  "captions": [
+   "a square plate of salad on a green table, garnished with sesame seeds"
+  ]
+ },
+ {
+  "id": 198,
+  "file_name": "00198.jpg",
+  "split": "train",
+  "captions": [
+   "a square plate of salad on a green table, garnished with red peppers"
+  ]
+ },
+ {
+  "id": 199,
+  "file_name": "00199.jpg",
+  "split": "train",
+  "captions": [
+   "dumplings served on a square plate over a green table with red peppers"
+  ]
+ },
+ {
+  "id": 200,
+  "file_name": "00200.jpg",
+  "split": "train",
+  "captions": [
+   "a round plate of cake on a green table, garnished with green onions"
+  ]
+ },
+ {
+  "id": 201,
+  "file_name": "00201.jpg",
+  "split": "train",
+  "captions": [
+   "pizza served on a oval plate over a black table with sesame seeds"
+  ]
+ },
+ {
+  "id": 202,
+  "file_name": "00202.jpg",
+  "split": "train",
+  "captions": [
+   "a black table with a oval plate holding dumplings and sesame seeds"
+  ]
+ },
+ {
+  "id": 203,
+  "file_name": "00203.jpg",
+  "split": "train",
+  "captions": [
+   "bread served on a oval plate over a yellow table with sesame seeds"
+  ]
+ },
+ {
+  "id": 204,
+  "file_name": "00204.jpg",
+  "split": "train",
+  "captions": [
+   "bread served on a round plate over a white table with sesame seeds"
+  ]
+ },
+ {
+  "id": 205,
+  "file_name": "00205.jpg",
+  "split": "train",
+  "captions": [
+   "soup served on a oval plate over a black table with red peppers"
+  ]
+ },
+ {
+  "id": 206,
+  "file_name": "00206.jpg",
+  "split": "train",
+  "captions": [
+   "soup served on a square plate over a blue table with cheese"
+  ]
+ },
+ {
+  "id": 207,
+  "file_name": "00207.jpg",
+  "split": "train",
+  "captions": [
+   "a square plate of pizza on a black table, garnished with red peppers"
+  ]
+ },
+ {
+  "id": 208,
+  "file_name": "00208.jpg",
+  "split": "train",
+  "captions": [
+   "a blue table with a oval plate holding dumplings and cheese"
+  ]
+ },
+ {
+  "id": 209,
+  "file_name": "00209.jpg",
+  "split": "train",
+  "captions": [
+   "a round plate of cake on a green table, garnished with red peppers"
+  ]
+ },
+ {
+  "id": 210,
+  "file_name": "00210.jpg",
+  "split": "train",
+  "captions": [
+   "a round plate of pizza on a green table, garnished with red peppers"
+  ]
+ },
+ {
+  "id": 211,
+  "file_name": "00211.jpg",
+  "split": "train",
+  "captions": [
+   "a red table with a oval plate holding pizza and red peppers"
+  ]
+ },
+ {
+  "id": 212,
+  "file_name": "00212.jpg",
+  "split": "train",
+  "captions": [
+   "a green table with a round plate holding salad and red peppers"
+  ]
+ },
+ {
+  "id": 213,
+  "file_name": "00213.jpg",
+  "split": "train",
+  "captions": [
+   "salad served on a square plate over a black table with red peppers"
+  ]
+ },
+ {
+  "id": 214,
+  "file_name": "00214.jpg",
+  "split": "train",
+  "captions": [
+   "a square plate of pizza on a green table, garnished with red peppers"
+  ]
+ },
+ {
+  "id": 215,
+  "file_name": "00215.jpg",
+  "split": "train",
+  "captions": [
+   "a square plate of soup on a white table, garnished with sesame seeds"
+  ]
+ },
+ {
+  "id": 216,
+  "file_name": "00216.jpg",
+  "split": "train",
+  "captions": [
+   "a oval plate of bread on a green table, garnished with red peppers"
+  ]
+ },
+ {
+  "id": 217,
+  "file_name": "00217.jpg",
+  "split": "train",
+  "captions": [
+   "dumplings served on a oval plate over a white table with cheese"
+  ]
+ },
+ {
+  "id": 218,
+  "file_name": "00218.jpg",
+  "split": "train",
+  "captions": [
+   "a blue table with a oval plate holding soup and sesame seeds"
+  ]
+ },
+ {
+  "id": 219,
+  "file_name": "00219.jpg",
+  "split": "train",
+  "captions": [
+   "a red table with a round plate holding bread and cheese"
+  ]
+ },
+ {
+  "id": 220,
+  "file_name": "00220.jpg",
+  "split": "train",
+  "captions": [
+   "soup served on a round plate over a yellow table with green onions"
+  ]
+ },
+ {
+  "id": 221,
+  "file_name": "00221.jpg",
+  "split": "train",
+  "captions": [
+   "a oval plate of soup on a green table, garnished with green onions"
+  ]
+ },
+ {
+  "id": 222,
+  "file_name": "00222.jpg",
+  "split": "train",
+  "captions": [
+   "soup served on a square plate over a blue table with red peppers"
+  ]
+ },
+ {
+  "id": 223,
+  "file_name": "00223.jpg",
+  "split": "train",
+  "captions": [
+   "a blue table with a square plate holding salad and green onions"
+  ]
+ },
+ {
+  "id": 224,
+  "file_name": "00224.jpg",
+  "split": "train",
+  "captions": [
+   "a square plate of dumplings on a white table, garnished with sesame seeds"
+  ]
+ },
+ {
+  "id": 225,
+  "file_name": "00225.jpg",
+  "split": "train",
+  "captions": [
+   "a green table with a oval plate holding salad and cheese"
+  ]
+ },
+ {
+  "id": 226,
+  "file_name": "00226.jpg",
+  "split": "train",
+  "captions": [
+   "a white table with a oval plate holding bread and red peppers"
+  ]
+ },
+ {
+  "id": 227,
+  "file_name": "00227.jpg",
+  "split": "train",
+  "captions": [
+   "a round plate of soup on a black table, garnished with green onions"
+  ]
+ },
+ {
+  "id": 228,
+  "file_name": "00228.jpg",
+  "split": "train",
+  "captions": [
+   "a oval plate of pizza on a blue table, garnished with red peppers"
+  ]
+ },
+ {
+  "id": 229,
+  "file_name": "00229.jpg",
+  "split": "train",
+  "captions": [
+   "soup served on a round plate over a yellow table with red peppers"
+  ]
+ },
+ {
+  "id": 230,
+  "file_name": "00230.jpg",
+  "split": "train",
+  "captions": [
+   "a square plate of soup on a red table, garnished with cheese"
+  ]
+ },
+ {
+  "id": 231,
+  "file_name": "00231.jpg",
+  "split": "train",
+  "captions": [
+   "a yellow table with a square plate holding pizza and red peppers"
+  ]
+ },
+ {
+  "id": 232,
+  "file_name": "00232.jpg",
+  "split": "train",
+  "captions": [
+   "cake served on a oval plate over a green table with cheese"
+  ]
+ },
+ {
+  "id": 233,
+  "file_name": "00233.jpg",
+  "split": "train",
+  "captions": [
+   "a round plate of dumplings on a black table, garnished with sesame seeds"
+  ]
+ },
+ {
+  "id": 234,
+  "file_name": "00234.jpg",
+  "split": "train",
+  "captions": [
+   "a oval plate of dumplings on a yellow table, garnished with red peppers"
+  ]
+ },
+ {
+  "id": 235,
+  "file_name": "00235.jpg",
+  "split": "train",
+  "captions": [
+   "a blue table with a oval plate holding soup and green onions"
+  ]
+ },
+ {
+  "id": 236,
+  "file_name": "00236.jpg",
+  "split": "train",
+  "captions": [
+   "pizza served on a round plate over a white table with red peppers"
+  ]
+ },
+ {
+  "id": 237,
+  "file_name": "00237.jpg",
+  "split": "train",
+  "captions": [
+   "a round plate of soup on a white table, garnished with cheese"
+  ]
+ },
+ {
+  "id": 238,
+  "file_name": "00238.jpg",
+  "split": "train",
+  "captions": [
+   "a oval plate of soup on a yellow table, garnished with red peppers"
+  ]
+ },
+ {
+  "id": 239,
+  "file_name": "00239.jpg",
+  "split": "train",
+  "captions": [
+   "a round plate of cake on a yellow table, garnished with green onions"
+  ]
+ }
+]

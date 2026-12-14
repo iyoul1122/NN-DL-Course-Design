@@ -5,6 +5,7 @@ __pycache__/
 
 # 实验产物
 checkpoints/
+outputs/
 logs/
 runs/
 *.pt
@@ -12,7 +13,11 @@ runs/
 *.ckpt
 
 # 数据：图像体积大不入库；词表自动生成也不入库
+# 真实数据布局：data/annotations.json（入库）+ data/images/（不入库）
+# 演示数据布局：demo_data/annotations.json（入库）+ demo_data/images/（可重新生成）
 images/
+data/images/
+demo_data/images/
 vocab.json
 *.zip
 
