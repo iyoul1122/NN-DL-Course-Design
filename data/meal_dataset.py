@@ -1,24 +1,24 @@
-"""任务二结构化膳食数据集（骨架模板）。
+"""任务二结构化膳食数据集。
 
-======== 预处理格式契约（待王语晨/严宇航确认：教学云平台导出格式）========
-data_root 下放置 meal_annotations.json（单文件，含 split 字段），每条记录：
+======== 预处理格式契约（已定稿）========
+课程提供 nutrition5k-student-v1 标注（annotations/{train,val,test}.jsonl），
+由 scripts/prepare_meal_data.py 转换为 data_root 下的 meal_annotations.json
+（单文件，含 split 字段），每条记录：
     {
-      "id": 123,
-      "file_name": "train/123.jpg",
+      "id": "dish_1559149615",
+      "file_name": "train/dish_1559149615.png",
       "split": "train",
       "record": {
-          "items": ["steamed rice", "fried egg"],
-          "total_weight_g": 350.0,
-          "total_calories_kcal": 520.0,
-          "protein_g": 18.0,
-          "fat_g": 9.0,
-          "carbohydrate_g": 72.0
+          "items": ["bacon"],
+          "total_weight_g": 23.0,
+          "total_calories_kcal": 124.4,
+          "protein_g": 8.5,
+          "fat_g": 9.7,
+          "carbohydrate_g": 0.3
       }
     }
-图像在 data_root/images/ 下（与 file_name 拼接）。
-
-注意：此契约为骨架假设，字段名最终以组员确认的教学云平台格式为准；
-一旦定稿，只需改本文件里的解析，对外返回的 dict 结构（训练 / 评测）保持不动。
+图像在 data_root/images/ 下（与 file_name 拼接，即 images/<split>/<dish>.png）。
+对外返回的 dict 结构（训练 / 评测）保持不动，与课程原始标注解耦。
 """
 from __future__ import annotations
 

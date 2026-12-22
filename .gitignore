@@ -11,10 +11,13 @@ runs/
 *.pth
 *.ckpt
 
-# 数据：图像体积大不入库；词表自动生成也不入库
+# 数据：图像与标注体积大不入库；词表自动生成也不入库
 images/
 vocab.json
 *.zip
+annotations.json
+meal_annotations.json
+data/captions.txt
 
 # 环境
 .venv/
