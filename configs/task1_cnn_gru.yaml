@@ -1,28 +1,38 @@
-# 任务一：CNN(ResNet 整体表示) + GRU 解码（模型1）
+# 任务一：CNN(ResNet 整体表示) + GRU 解码（模型1）—— 正式训练配置
 exp_name: task1_cnn_gru
 seed: 42
 device: auto                      # 'auto' | 'cuda' | 'cpu'
-
-# data_root 下需含 annotations.json 与 images/（运行脚本时 cwd=code/）
-data_root: "."
+# data_root 下需含 annotations.json（scripts/prepare_data.py 产出）与 images/
+data_root: "data"
 batch_size: 64
 num_workers: 4
-max_caption_len: 32              # Caption 截断/填充长度
-
-model_type: cnn_gru              # cnn_gru -> GlobalEncoder + GRUDecoder
-embed_dim: 512                   # 词/特征嵌入维度
-vocab_size: 0                    # 由词表构建回填
-
-lr: 0.0001
+max_caption_len: 32               # Caption 截断/填充长度
+min_freq: 2                       # 词表最小词频
+model_type: cnn_gru               # cnn_gru -> GlobalEncoder + GRUDecoder
+embed_dim: 512                    # 词/特征嵌入维度
+vocab_size: 0                     # 由词表构建回填
+arch: resnet50                    # 骨干结构
+pretrained: true                  # ImageNet 预训练权重
+finetune_backbone: true           # 端到端微调骨干（骨干单独用 backbone_lr）
+backbone_lr: 0.00001              # 骨干独立学习率（远小于解码器）
+gru_layers: 1
+dropout: 0.1
+lr: 0.0003                        # 解码器/编码投影学习率
 epochs: 30
-teacher_forcing_ratio: 1.0       # 1.0=纯 Teacher Forcing，<1 混合自回归
+teacher_forcing_ratio: 1.0        # 1.0=纯 Teacher Forcing，<1 混合自回归
 weight_decay: 0.0
-
-max_len: 30                      # 生成最大长度
-beam_size: 3                     # 1=贪心，>1=束搜索
-
-# 评测指标（作业要求的前三个，无需 Java）
+label_smoothing: 0.1              # 词级交叉熵标签平滑
+grad_clip: 5.0                    # 梯度范数裁剪
+use_amp: true                     # GPU 混合精度（CPU 自动关闭）
+scheduler: plateau                # 按验证损失自动降学习率
+early_stop_patience: 6            # 验证损失连续 N 轮不下降则早停
+eval_every: 5                     # 每 N 轮在验证集跑一次指标评测
+max_len: 30                       # 生成最大长度
+beam_size: 5                      # 1=贪心，>1=束搜索
+length_penalty: 0.7               # GNMT 式长度惩罚（抑制短句偏置）
+# 评测指标（作业要求至少 3 个；CIDEr-D 为加项，全程无 Java）
 metrics:
-  - BLEU
-  - METEOR
-  - ROUGE-L
+- BLEU
+- METEOR
+- ROUGE-L
+- CIDEr-D

@@ -1,27 +1,39 @@
-# 任务一：网格表示 + Transformer 编解码（模型3）
+# 任务一：网格表示 + Transformer 编解码（模型3）—— 正式训练配置
 exp_name: task1_grid_transformer
 seed: 42
 device: auto
-
-# data_root 下需含 annotations.json 与 images/（运行脚本时 cwd=code/）
-data_root: "."
-batch_size: 64
+data_root: "data"
+batch_size: 48                    # 网格+Transformer 显存占用更高，相对模型1调小
 num_workers: 4
 max_caption_len: 32
-
-model_type: grid_transformer    # grid_transformer -> SequenceEncoder + TransformerDecoder
+min_freq: 2
+model_type: grid_transformer      # grid_transformer -> SequenceEncoder + TransformerDecoder
 embed_dim: 512
 vocab_size: 0
-
-lr: 0.0001
+arch: resnet50
+pretrained: true
+finetune_backbone: true
+backbone_lr: 0.00001
+enc_layers: 3                     # Transformer 编码器层数
+dec_layers: 3                     # Transformer 解码器层数
+nhead: 8
+ff_dim: 2048
+dropout: 0.1
+lr: 0.0003
 epochs: 30
 teacher_forcing_ratio: 1.0
 weight_decay: 0.0
-
+label_smoothing: 0.1
+grad_clip: 5.0
+use_amp: true
+scheduler: plateau
+early_stop_patience: 6
+eval_every: 5
 max_len: 30
-beam_size: 3
-
+beam_size: 5
+length_penalty: 0.7
 metrics:
-  - BLEU
-  - METEOR
-  - ROUGE-L
+- BLEU
+- METEOR
+- ROUGE-L
+- CIDEr-D

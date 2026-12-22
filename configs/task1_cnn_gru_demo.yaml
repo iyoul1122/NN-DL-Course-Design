@@ -1,0 +1,34 @@
+# 演示配置：合成数据 + cnn_gru（CPU 几分钟跑通全链路）
+# 先执行：python scripts/make_demo_data.py --num 240
+exp_name: task1_cnn_gru_demo
+seed: 42
+device: auto
+data_root: "demo_data"
+batch_size: 16
+num_workers: 0
+max_caption_len: 32
+min_freq: 1
+model_type: cnn_gru
+embed_dim: 256
+vocab_size: 0
+arch: resnet50
+pretrained: true
+finetune_backbone: false          # 演示冻结骨干，速度快且稳
+lr: 0.001
+epochs: 4
+teacher_forcing_ratio: 1.0
+weight_decay: 0.0
+label_smoothing: 0.1
+grad_clip: 5.0
+use_amp: false
+scheduler: plateau
+early_stop_patience: 0            # 演示不早停
+eval_every: 0                     # 演示跳过训练中指标评测（最终测试仍会评测）
+max_len: 20
+beam_size: 1                      # 贪心，演示够用且快
+length_penalty: 1.0
+metrics:
+- BLEU
+- METEOR
+- ROUGE-L
+- CIDEr-D

@@ -1,14 +1,18 @@
+# -*- coding: utf-8 -*-
 """统一评测脚本：在测试集上加载 checkpoint 并输出指标。
 
 用法：
     python scripts/eval.py --task task1 --config configs/task1_cnn_gru.yaml \
-        --checkpoint checkpoints/best.pt
+        --checkpoint outputs/task1_cnn_gru/best.pt
     python scripts/eval.py --task task2 --config configs/task2.yaml \
         --checkpoint checkpoints/best.pt
+
+任务一产物（outputs/eval_<exp_name>/）：metrics_test.json、predictions_test.json。
 """
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 from pathlib import Path
 
@@ -27,6 +31,8 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--task", choices=["task1", "task2"], required=True)
     p.add_argument("--config", required=True, help="配置文件 yaml 路径")
     p.add_argument("--checkpoint", required=True, help="模型权重 .pt 路径")
+    p.add_argument("--out_dir", default=None,
+                   help="结果输出目录（默认 outputs/eval_<exp_name>）")
     return p.parse_args()
 
 
@@ -44,6 +50,8 @@ def main() -> None:
     set_seed(cfg.seed)
     device = get_device() if cfg.device == "auto" else torch.device(cfg.device)
     log = setup_logging("logs", f"eval_{cfg.exp_name}")
+    out_dir = Path(args.out_dir) if args.out_dir else Path("outputs") / f"eval_{cfg.exp_name}"
+    out_dir.mkdir(parents=True, exist_ok=True)
 
     if args.task == "task1":
         from data.build import build_dataloaders
@@ -54,7 +62,8 @@ def main() -> None:
         model = build_model(cfg, vocab).to(device)
         _load_state(model, args.checkpoint, device)
         scores = evaluate_caption_model(
-            model, loaders["test"], vocab, cfg, device, tuple(cfg.metrics)
+            model, loaders["test"], vocab, cfg, device, tuple(cfg.metrics),
+            predictions_path=out_dir / "predictions_test.json",
         )
     else:
         from data.build import build_meal_dataloaders
@@ -67,6 +76,8 @@ def main() -> None:
         scores = evaluate_meal_model(predictor, loaders["test"], cfg, device)
 
     log.info(f"[eval/{args.task}] {scores}")
+    with open(out_dir / "metrics_test.json", "w", encoding="utf-8") as f:
+        json.dump(scores, f, ensure_ascii=False, indent=2)
     print(scores)
 
 
