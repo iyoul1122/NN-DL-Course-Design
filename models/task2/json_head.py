@@ -13,7 +13,9 @@ import torch
 import torch.nn as nn
 
 from models.base import ImageEncoder
-from models.task2.schema import MealRecord, NUMERIC_FIELDS, tensor_to_meal_numeric
+from models.task2.schema import (
+    MealRecord, NUMERIC_FIELDS, denormalize_numeric, tensor_to_meal_numeric,
+)
 
 
 class MealHead(nn.Module):
@@ -21,7 +23,7 @@ class MealHead(nn.Module):
 
     def __init__(self, context_dim: int, item_vocab_size: int,
                  item_embed_dim: int = 256, hidden_dim: int = 256,
-                 max_item_len: int = 24, bos_idx: int = 1, eos_idx: int = 2):
+                 max_item_len: int = 40, bos_idx: int = 1, eos_idx: int = 2):
         super().__init__()
         self.num_head = nn.Sequential(
             nn.Linear(context_dim, 256), nn.ReLU(), nn.Linear(256, len(NUMERIC_FIELDS))
@@ -62,7 +64,8 @@ class MealHead(nn.Module):
         return tokens[:, 1:]  # (B, L) 含 <eos> 分隔
 
     def predict(self, context_vec: torch.Tensor, vocab_decode=None) -> list[MealRecord]:
-        nums = self.num_head(context_vec)
+        # 数值头输出在标准化空间，还原到原始量纲后再构造 MealRecord 供评测与汇报
+        nums = denormalize_numeric(self.num_head(context_vec))
         ids = self.generate_items(context_vec)
         records = []
         for b in range(nums.size(0)):

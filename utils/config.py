@@ -22,6 +22,7 @@ class Config:
     batch_size: int = 64
     num_workers: int = 4
     max_caption_len: int = 32    # Caption 截断/填充长度
+    max_item_len: int = 40       # 任务二膳食清单 token 上限（与 MealHead 生成上限对齐）
 
     # ---- 模型 ----
     model_type: str = "cnn_gru"  # 'cnn_gru' | 'grid_transformer'

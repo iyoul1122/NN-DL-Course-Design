@@ -72,9 +72,10 @@ def build_meal_dataloaders(cfg: Config, item_vocab: Vocabulary | None = None):
     if item_vocab is None:
         item_vocab = build_meal_vocab(ann_file, min_freq=1)
     loaders: dict = {}
+    item_max_len = getattr(cfg, "max_item_len", 40)
     for split in ("train", "val", "test"):
         ds = MealRecordDataset(
-            image_root, ann_file, item_vocab, split=split, max_item_len=cfg.max_caption_len
+            image_root, ann_file, item_vocab, split=split, max_item_len=item_max_len
         )
         loaders[split] = DataLoader(
             ds,

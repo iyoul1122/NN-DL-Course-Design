@@ -18,5 +18,9 @@ def build_task2_model(cfg: Config, item_vocab_size: int, mode: str | None = None
         encoder = SequenceEncoder(d_model=cfg.embed_dim)
     else:
         encoder = GlobalEncoder(embed_dim=cfg.embed_dim)
-    meal_head = MealHead(context_dim=cfg.embed_dim, item_vocab_size=item_vocab_size)
+    meal_head = MealHead(
+        context_dim=cfg.embed_dim,
+        item_vocab_size=item_vocab_size,
+        max_item_len=getattr(cfg, "max_item_len", 40),
+    )
     return Task2CaptionModel(encoder, meal_head, mode=mode)

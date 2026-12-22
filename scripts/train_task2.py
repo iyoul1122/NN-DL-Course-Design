@@ -84,6 +84,17 @@ def main() -> None:
     criterion_item = nn.CrossEntropyLoss(ignore_index=item_vocab.pad_idx)
 
     Path(args.ckpt_dir).mkdir(parents=True, exist_ok=True)
+    # 启动时校验选优判据键名（大小写不敏感），避免最优权重判据失效
+    select_metric = "numeric_MSE_mean"
+    probe = evaluate(model, loaders["val"], item_vocab, cfg, device)
+    key = next((k for k in probe if str(k).lower() == select_metric.lower()), None)
+    if key is None:
+        raise KeyError(
+            f"选优判据 {select_metric!r} 不在评测返回键 {list(probe)} 中，"
+            "请统一指标键名后再训练。"
+        )
+    log.info(f"[probe] 验证指标键名校验通过: {list(probe)}")
+
     best_val = None
     for epoch in range(1, cfg.epochs + 1):
         loss = train_one_epoch(
@@ -92,13 +103,17 @@ def main() -> None:
         log.info(f"[epoch {epoch}/{cfg.epochs}] train_loss={loss:.4f}")
         scores = evaluate(model, loaders["val"], item_vocab, cfg, device)
         log.info(f"[epoch {epoch}] val={scores}")
-        # 以数值 MSE 均值作为保存判据（越小越好）
-        val_mse = scores.get("numeric_mse_mean", float("inf"))
+        val_mse = float(scores[key])
         if best_val is None or val_mse < best_val:
             best_val = val_mse
             torch.save(model.state_dict(), f"{args.ckpt_dir}/best.pt")
-        torch.save(model.state_dict(), f"{args.ckpt_dir}/epoch_{epoch}.pt")
+            log.info(f"[epoch {epoch}] new best {key}={val_mse:.4f} -> {args.ckpt_dir}/best.pt")
 
+    # 用验证集最优权重在测试集上评测
+    best_path = Path(args.ckpt_dir) / "best.pt"
+    if best_path.exists():
+        model.load_state_dict(torch.load(best_path, map_location=device))
+        log.info(f"[test] 加载最优权重 {best_path}")
     test_scores = evaluate(model, loaders["test"], item_vocab, cfg, device)
     log.info(f"[test] {test_scores}")
 

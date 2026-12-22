@@ -8,7 +8,8 @@ device: auto
 data_root: "."
 batch_size: 64
 num_workers: 4
-max_caption_len: 32             # 同时作为 item 序列最大长度
+max_caption_len: 32             # 任务一 caption 长度（路线 B 复用文本指标时使用）
+max_item_len: 40                # 膳食清单 token 上限，与 MealHead 生成上限对齐（覆盖 100% 样本）
 
 model_type: grid_transformer
 embed_dim: 512

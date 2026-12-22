@@ -29,7 +29,7 @@ import torch
 from PIL import Image
 
 from models.base import CaptioningDataset
-from models.task2.schema import MealRecord, meal_numeric_to_tensor
+from models.task2.schema import MealRecord, meal_numeric_to_tensor, normalize_numeric
 from data.transforms import get_image_transform
 from data.vocab import Vocabulary, build_vocab, tokenize
 
@@ -38,7 +38,7 @@ class MealRecordDataset(CaptioningDataset):
     """任务二数据集：返回视觉输入 + 结构化目标（训练）/ 参考记录（评测）。"""
 
     def __init__(self, image_root, ann_file, item_vocab: Vocabulary, split: str = "train",
-                 transform=None, max_item_len: int = 24):
+                 transform=None, max_item_len: int = 40):
         self.image_root = Path(image_root)
         self.item_vocab = item_vocab
         self.split = split
@@ -71,7 +71,8 @@ class MealRecordDataset(CaptioningDataset):
             item_toks = self._item_tokens(record.items)
             return {
                 "image": image,
-                "nums": meal_numeric_to_tensor(record),          # (5,)
+                # 数据层标准化：训练损失在标准化空间计算，评测仍用原始量纲的 MealRecord
+                "nums": normalize_numeric(meal_numeric_to_tensor(record)),  # (5,)
                 "item_tokens": torch.tensor(item_toks, dtype=torch.long),
             }
         else:

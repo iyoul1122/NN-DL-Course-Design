@@ -20,6 +20,12 @@ NUMERIC_FIELDS = [
     "total_weight_g", "total_calories_kcal", "protein_g", "fat_g", "carbohydrate_g",
 ]
 
+# 数值标准化参数：仅由 train split (2338 条 nutrition5k 样本) 统计得到，
+# 避免量纲差异（热量 ~248 vs 脂肪 ~12）使 MSE 被热量单一字段主导。
+# 训练损失在标准化空间计算，评测与汇报时由 denormalize_numeric 还原到原始量纲。
+NUMERIC_MEAN = (213.596236, 247.671600, 17.202438, 12.316168, 19.443413)
+NUMERIC_STD = (163.831110, 223.079889, 20.185088, 13.521229, 23.308640)
+
 FIELD_META = {
     "total_weight_g": {"unit": "g", "min": 0.0},
     "total_calories_kcal": {"unit": "kcal", "min": 0.0},
@@ -60,6 +66,20 @@ class MealRecord:
 
 def meal_numeric_to_tensor(record: "MealRecord") -> torch.Tensor:
     return torch.tensor([getattr(record, f) for f in NUMERIC_FIELDS], dtype=torch.float)
+
+
+def normalize_numeric(nums: torch.Tensor) -> torch.Tensor:
+    """原始量纲 -> 标准化空间（用于训练损失与数据层目标）。"""
+    mean = torch.tensor(NUMERIC_MEAN, dtype=nums.dtype, device=nums.device)
+    std = torch.tensor(NUMERIC_STD, dtype=nums.dtype, device=nums.device)
+    return (nums - mean) / std
+
+
+def denormalize_numeric(nums: torch.Tensor) -> torch.Tensor:
+    """标准化空间 -> 原始量纲（用于 MealRecord 输出与评测汇报）。"""
+    mean = torch.tensor(NUMERIC_MEAN, dtype=nums.dtype, device=nums.device)
+    std = torch.tensor(NUMERIC_STD, dtype=nums.dtype, device=nums.device)
+    return nums * std + mean
 
 
 def tensor_to_meal_numeric(nums) -> dict:
