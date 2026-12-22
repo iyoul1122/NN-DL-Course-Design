@@ -50,7 +50,7 @@ code/
 ## 整体架构清单
 
 | 步骤 | 内容 | 关键交付 / 接口 |
-|---|---|---|---|
+|---|---|---|
 | 1 | 基础层 | `utils/`（logger / seed / device / config）、`models/base.py` 接口契约 |
 | 2 | 数据层（任务一） | `data/vocab.py`、`transforms.py`、`datasets.py`（Food500CapDataset）、`build.py`（build_dataloaders） |
 | 3 | 模型层（任务一） | `backbones/cnn_backbone.py`（global/grid 双模式）、`encoders/`、`decoders/`、`caption_model.py`（build_model：cnn_gru / grid_transformer） |

@@ -17,24 +17,38 @@ except Exception:  # 库未安装时仍可 import 本模块，调用时再报错
 
 
 def _ensure_nltk() -> None:
-    try:
-        import nltk
-        for pkg in ("wordnet", "omw-1.4"):
+    import socket
+    import nltk
+    for pkg in ("wordnet", "omw-1.4"):
+        try:
+            # 正确资源路径为 corpora/<pkg>；用裸包名会误判缺失并反复触发在线下载
+            nltk.data.find(f"corpora/{pkg}")
+        except LookupError:
+            old_timeout = socket.getdefaulttimeout()
+            socket.setdefaulttimeout(15)
             try:
-                nltk.data.find(pkg)
-            except LookupError:
-                nltk.download(pkg, quiet=True)
-    except Exception:
-        pass  # 无网络时由调用处抛错提示
+                ok = nltk.download(pkg, quiet=True)
+            finally:
+                socket.setdefaulttimeout(old_timeout)
+            if not ok:
+                raise RuntimeError(
+                    f"缺少 nltk 语料 {pkg} 且自动下载失败；"
+                    f"请手动下载到 nltk_data/corpora/{pkg} 后重试。"
+                )
 
 
 def _meteor_nltk(predictions: Sequence[str], references: Sequence[Sequence[str]]) -> float:
     from nltk.translate.meteor_score import meteor_score
+    from data.vocab import tokenize
     _ensure_nltk()
     scores = []
     for pred, refs in zip(predictions, references):
         refs_list = list(refs) if isinstance(refs, (list, tuple)) else [refs]
-        scores.append(meteor_score(refs_list, pred))
+        # nltk>=3.9 的 meteor_score 要求传入「已分词」的 token 列表（Iterable[str]），
+        # 而非整句字符串；故这里对预测句与每句参考均先分词。
+        pred_toks = tokenize(pred)
+        refs_toks = [tokenize(r) for r in refs_list]
+        scores.append(meteor_score(refs_toks, pred_toks))
     return float(sum(scores) / len(scores))
 
 

@@ -65,18 +65,43 @@ class CaptionTrainer:
             n += images.size(0)
         return running / max(n, 1)
 
-    def fit(self, loader, epochs=None, ckpt_dir=None, val_loader=None, eval_fn=None):
+    def fit(self, loader, epochs=None, ckpt_dir=None, val_loader=None, eval_fn=None,
+            select_metric="BLEU"):
+        """训练并在验证集上按 select_metric 选优，仅保存最优权重 best.pt。
+
+        有验证集时不再每轮无条件存 epoch_N.pt（避免几十 GB 磁盘占用），
+        且最优权重判据对指标键名做大小写不敏感匹配，避免键名不一致导致失效。
+        """
+        import os
         epochs = epochs or self.cfg.epochs
+        best_score = float("-inf")
+        has_val = val_loader is not None and eval_fn is not None
+        if ckpt_dir is not None:
+            os.makedirs(ckpt_dir, exist_ok=True)
         for epoch in range(1, epochs + 1):
             loss = self.train_epoch(loader)
             self.log.info(f"[epoch {epoch}/{epochs}] train_loss={loss:.4f}")
-            if val_loader is not None and eval_fn is not None:
+            if has_val:
                 self.model.eval()
                 with torch.no_grad():
                     scores = eval_fn(self.model, val_loader)
                 self.log.info(f"[epoch {epoch}] val={scores}")
-            if ckpt_dir is not None:
-                self.save_checkpoint(f"{ckpt_dir}/epoch_{epoch}.pt")
+                key = next((k for k in scores if str(k).lower() == select_metric.lower()), None)
+                if key is None:
+                    raise KeyError(
+                        f"验证指标 {select_metric!r} 不在评测返回键 {list(scores)} 中，"
+                        "最优权重判据无法取值；请统一指标键名。"
+                    )
+                score = float(scores[key])
+                if ckpt_dir is not None and score > best_score:
+                    best_score = score
+                    torch.save(self.model.state_dict(), f"{ckpt_dir}/best.pt")
+                    self.log.info(
+                        f"[epoch {epoch}] new best {key}={score:.4f} -> {ckpt_dir}/best.pt"
+                    )
+            elif ckpt_dir is not None:
+                # 无验证集时退化为保存最后一轮，便于评测脚本加载
+                torch.save(self.model.state_dict(), f"{ckpt_dir}/last.pt")
         return self.model
 
     def save_checkpoint(self, path):
