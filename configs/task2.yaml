@@ -5,7 +5,7 @@ seed: 42
 device: auto
 
 # data_root 下需含 meal_annotations.json 与 images/（运行脚本时 cwd=code/）
-data_root: "."
+data_root: "dataset/task2"
 batch_size: 64
 num_workers: 4
 max_caption_len: 32             # 任务一 caption 长度（路线 B 复用文本指标时使用）

@@ -6,8 +6,9 @@
 在骨架基础上完成任务一两条模型路线的实现与训练/评测增强，接口契约不变：
 
 **数据层**
-- 数据由 `food500_task1_data.zip`（含 `images/` 与 `annotations.json`）手动上传解压，
-  已内置 train/val/test 划分、目录/文件名统一小写、train/test 重叠图剔除；
+- 数据由 `food500_task1_data.zip` 手动上传解压，按任务归类到 `dataset/task1/` 与
+  `dataset/task2/`（任务一 Food-500 Cap / 任务二 Nutrition5K），已内置 train/val/test
+  划分、目录/文件名统一小写、train/test 重叠图剔除；
 - `build_dataloaders` 词频阈值参数化（`cfg.min_freq`）。
 
 **模型层**（严格遵守 `models/base.py` 契约）
@@ -89,7 +90,7 @@ code/
 ### 约定（重要）
 
 - **导入约定**：所有模块内部用**顶层绝对导入**（`from data / models / utils / training / eval / metrics`），运行脚本时把 `code/` 加到 `sys.path`（脚本已自动处理）。
-- **运行位置**：脚本在 **`code/` 目录下**执行，使 `configs` 里的 `data_root` 正确解析到 `annotations.json` 与 `images/`。
+- **运行位置**：脚本在 **`code/` 目录下**执行，使 `configs` 里的 `data_root` 正确解析到各任务的数据目录（`dataset/task1` / `dataset/task2`）。
 - **评测栈不依赖 JVM**：BLEU / ROUGE-L / CIDEr-D 走 pycocoevalcap 纯 Python 实现。
 
 ## 快速开始（骨架阶段）
@@ -101,12 +102,13 @@ pip install -r requirements.txt
 ```
 
 ### 1. 准备数据（Food-500 Cap）
-数据已打包为 `food500_task1_data.zip`（含 `images/` 与 `annotations.json`），
-上传到仓库根目录后解压即可（数据根目录为 `code/`，与 `data_root: "."` 对齐）：
+数据已打包为 `food500_task1_data.zip`，解压后按任务归类到 `dataset/` 目录
+（任务一 `dataset/task1/`，任务二 `dataset/task2/`），与配置 `data_root` 对齐：
 
 ```bash
+# 任务一数据：dataset/task1/{images, annotations.json}
 unzip -q -o food500_task1_data.zip
-# -> images/（24695 张，494 类）+ annotations.json（train/val/test 三划分）
+# -> dataset/task1/images/（24695 张，494 类）+ dataset/task1/annotations.json
 ```
 
 ### 2. 训练（GPU）

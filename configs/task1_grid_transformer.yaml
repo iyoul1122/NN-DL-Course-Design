@@ -2,7 +2,7 @@
 exp_name: task1_grid_transformer
 seed: 42
 device: auto
-data_root: "."
+data_root: "dataset/task1"
 batch_size: 48                    # 网格+Transformer 显存占用更高，相对模型1调小
 num_workers: 4
 max_caption_len: 32

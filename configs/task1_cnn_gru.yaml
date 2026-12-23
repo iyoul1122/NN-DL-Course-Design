@@ -3,7 +3,7 @@ exp_name: task1_cnn_gru
 seed: 42
 device: auto                      # 'auto' | 'cuda' | 'cpu'
 # data_root 下需含 annotations.json 与 images/（运行脚本时 cwd=code/）
-data_root: "."
+data_root: "dataset/task1"
 batch_size: 64
 num_workers: 4
 max_caption_len: 32               # Caption 截断/填充长度

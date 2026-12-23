@@ -13,7 +13,7 @@ runs/
 *.ckpt
 
 # 数据：图像与标注体积大不入库；词表自动生成也不入库
-images/
+dataset/
 _food500_parquet/
 data/images/
 demo_data/images/
