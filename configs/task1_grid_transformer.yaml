@@ -18,16 +18,16 @@ enc_layers: 3                     # Transformer 编码器层数
 dec_layers: 3                     # Transformer 解码器层数
 nhead: 8
 ff_dim: 2048
-dropout: 0.1
+dropout: 0.3
 lr: 0.0003
 epochs: 30
 teacher_forcing_ratio: 1.0
-weight_decay: 0.0
+weight_decay: 0.0001              # L2 正则（防过拟合）
 label_smoothing: 0.1
 grad_clip: 5.0
 use_amp: true
 scheduler: plateau
-early_stop_patience: 6
+early_stop_patience: 4
 eval_every: 10
 max_len: 30
 beam_size: 5

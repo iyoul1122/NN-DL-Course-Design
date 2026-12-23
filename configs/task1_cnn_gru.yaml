@@ -16,16 +16,16 @@ pretrained: true                  # ImageNet 预训练权重
 finetune_backbone: true           # 端到端微调骨干（骨干单独用 backbone_lr）
 backbone_lr: 0.00001              # 骨干独立学习率（远小于解码器）
 gru_layers: 1
-dropout: 0.1
+dropout: 0.3
 lr: 0.0003                        # 解码器/编码投影学习率
 epochs: 30
 teacher_forcing_ratio: 1.0        # 1.0=纯 Teacher Forcing，<1 混合自回归
-weight_decay: 0.0
+weight_decay: 0.0001              # L2 正则（防过拟合）
 label_smoothing: 0.1              # 词级交叉熵标签平滑
 grad_clip: 5.0                    # 梯度范数裁剪
 use_amp: true                     # GPU 混合精度（CPU 自动关闭）
 scheduler: plateau                # 按验证损失自动降学习率
-early_stop_patience: 6            # 验证损失连续 N 轮不下降则早停
+early_stop_patience: 4            # 验证损失连续 N 轮不下降则早停
 eval_every: 10                    # 每 N 轮在验证集跑一次指标评测
 max_len: 30                       # 生成最大长度
 beam_size: 5                      # 1=贪心，>1=束搜索
