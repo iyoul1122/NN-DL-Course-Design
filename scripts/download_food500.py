@@ -109,6 +109,7 @@ def main() -> None:
                 continue
             raw = img_struct.get("bytes")
             fname = img_struct.get("path") or f"{sanitize(cat)}_{i:05d}.jpg"
+            fname = fname.lower()  # 统一小写文件名，规避数据源 image.path 大小写不一致
             if raw is None:
                 continue
             if split == "train" and args.max_train and n_train_saved >= args.max_train:
@@ -128,6 +129,19 @@ def main() -> None:
                 "split": split,
                 "captions": [caption],
             })
+
+    # 去重：数据源 train/test 存在重叠图（同一 file_name 同时出现在 train 与 test），
+    # 以及 image.path 大小写不一致导致的重复记录。按 file_name 去重，train 优先保留，
+    # 从 test/val 中剔除与 train 重叠的条目，杜绝测试集数据泄漏。
+    seen: set[str] = set()
+    dedup: list[dict] = []
+    for r in records:
+        key = r["file_name"]
+        if key in seen:
+            continue
+        seen.add(key)
+        dedup.append(r)
+    records = dedup
 
     # 划分验证集（从 train 划出）
     train_records = [r for r in records if r["split"] == "train"]
