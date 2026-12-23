@@ -113,8 +113,6 @@ unzip -q -o food500_task1_data.zip
 ```bash
 python scripts/train_task1.py --config configs/task1_cnn_gru.yaml
 python scripts/train_task1.py --config configs/task1_grid_transformer.yaml
-# 云端一键（装依赖 -> 校验 GPU -> 解压数据 -> 训练）：
-bash run_task1.sh cnn_gru          # 或 grid_transformer
 ```
 
 ### 3. 单独评测某个 checkpoint
