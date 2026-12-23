@@ -9,5 +9,4 @@ tqdm
 tensorboard
 pycocoevalcap
 nltk
-datasets
 pyarrow
