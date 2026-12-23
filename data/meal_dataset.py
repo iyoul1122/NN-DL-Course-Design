@@ -26,7 +26,9 @@ import json
 from pathlib import Path
 
 import torch
-from PIL import Image
+from PIL import Image, ImageFile
+
+ImageFile.LOAD_TRUNCATED_IMAGES = True
 
 from models.base import CaptioningDataset
 from models.task2.schema import MealRecord, meal_numeric_to_tensor, normalize_numeric

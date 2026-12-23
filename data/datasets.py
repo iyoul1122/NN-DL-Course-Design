@@ -17,7 +17,11 @@ import json
 from pathlib import Path
 
 import torch
-from PIL import Image
+from PIL import Image, ImageFile
+
+# 容忍截断的 jpg 图片（部分图片在打包/上传过程中可能被截断几字节），
+# 避免训练因个别损坏图片而中断。
+ImageFile.LOAD_TRUNCATED_IMAGES = True
 
 from models.base import CaptioningDataset
 from data.transforms import get_image_transform
