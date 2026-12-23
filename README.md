@@ -6,11 +6,8 @@
 在骨架基础上完成任务一两条模型路线的实现与训练/评测增强，接口契约不变：
 
 **数据层**
-- 新增 `scripts/prepare_data.py`：官方 Food-500 Cap 标注 → 统一 `annotations.json`
-  （ datasets.py 顶部"预处理格式契约"的产出方），内置 **filename 去重 +
-  训练/测试重叠图剔除（禁止测试集泄漏）+ 2% 验证集划分**；
-- 新增 `scripts/make_demo_data.py`：240 张合成食物图，不下载真实图片即可
-  跑通"训练→生成→评测"全链路；
+- `scripts/download_food500.py`：从 HuggingFace（hf-mirror）下载 Food-500 Cap 并生成
+  统一 `annotations.json`（内置 train/test 划分 + 2% 验证集划分、目录名统一小写）；
 - `build_dataloaders` 词频阈值参数化（`cfg.min_freq`）。
 
 **模型层**（严格遵守 `models/base.py` 契约）
@@ -50,10 +47,8 @@
 ## 目录结构
 ```
 code/
-├── configs/      # 每实验一份 yaml（含 *_demo 演示配置）
+├── configs/      # 每实验一份 yaml
 ├── data/         # vocab / transforms / datasets / build 工厂
-│   ├── official/    # 官方标注 json（prepare_data.py 的输入）
-│   └── annotations.json  # prepare_data.py 产出的统一格式（入库）
 ├── models/
 │   ├── backbones/   # CNNBackbone（global/grid 双模式）
 │   ├── encoders/    # 整体表示编码器 / 网格序列编码器
@@ -64,7 +59,7 @@ code/
 ├── training/     # trainer / decode / rl_trainer
 ├── eval/         # evaluate 统一入口
 ├── utils/        # logger / seed / device / config
-└── scripts/      # train_task1 / train_task2 / eval / prepare_data / make_demo_data
+└── scripts/      # train_task1 / train_task2 / eval / download_food500
 ```
 
 ## 核心接口契约（`models/base.py`）
@@ -105,27 +100,37 @@ code/
 pip install -r requirements.txt
 ```
 
-### 1. 冒烟演示（CPU 几分钟，不下载真实数据）
+### 1. 准备数据（Food-500 Cap）
+数据已打包为 `food500_task1_data.zip`（含 `images/` 与 `annotations.json`），
+上传到仓库根目录后解压即可（数据根目录为 `code/`，与 `data_root: "."` 对齐）：
+
 ```bash
-python scripts/make_demo_data.py --num 240        # 合成 240 张图 -> demo_data/
-python scripts/train_task1.py --config configs/task1_cnn_gru_demo.yaml
-python scripts/train_task1.py --config configs/task1_grid_transformer_demo.yaml
-# 产物在 outputs/<exp_name>/：best.pt / last.pt / train_log.json /
-# predictions_test.json / metrics_test.json
+unzip -q -o food500_task1_data.zip
+# -> images/（24815 张，494 类）+ annotations.json（train/val/test 三划分）
 ```
 
-### 2. 正式数据（Food-500 Cap）
+也可从 HuggingFace 重新下载（`advancedcv/Food500Cap` + `Food500Cap_test`）：
+
 ```bash
-# 1) 官方标注放入 data/official/（finetune_data.json + evaluation_data.json）
-#    图片下载自 ISIA Food-500，解压到 data/images/（类别文件夹/图片.jpg）
-python scripts/prepare_data.py                    # -> data/annotations.json（防泄漏）
-# 2) 训练两个模型（GPU）
+python scripts/download_food500.py
+```
+
+### 2. 训练（GPU）
+```bash
 python scripts/train_task1.py --config configs/task1_cnn_gru.yaml
 python scripts/train_task1.py --config configs/task1_grid_transformer.yaml
-# 3) 单独评测某个 checkpoint
+# 云端一键（装依赖 -> 校验 GPU -> 解压数据 -> 训练）：
+bash run_task1.sh cnn_gru          # 或 grid_transformer
+```
+
+### 3. 单独评测某个 checkpoint
+```bash
 python scripts/eval.py --task task1 --config configs/task1_grid_transformer.yaml \
     --checkpoint outputs/task1_grid_transformer/best.pt
-# 4) 任务二（骨架已有）
+```
+
+### 4. 任务二
+```bash
 python scripts/train_task2.py --config configs/task2.yaml
 ```
 
@@ -136,7 +141,7 @@ python scripts/train_task2.py --config configs/task2.yaml
 - 训练用 Teacher-Forcing + 词级交叉熵（ignore `<pad>`、label smoothing 0.1）、
   梯度裁剪 5.0、ReduceLROnPlateau 自动降 lr、验证损失连续 6 轮不下降早停。
 - 生成端：`beam_size: 5` + GNMT 长度惩罚 0.7（贪心可设 1）。
-- 对比实验固定同一 `data/annotations.json` 与词表缓存，保证公平。
+- 对比实验固定同一 `annotations.json` 与词表缓存，保证公平。
 
 ## About
 课程：神经网络与深度学习课程设计。数据集 Food-500 Cap（ACM MM 2023），

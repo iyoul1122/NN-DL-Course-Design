@@ -4,9 +4,6 @@
 用法（在 code/ 目录下运行）：
     python scripts/train_task1.py --config configs/task1_cnn_gru.yaml
     python scripts/train_task1.py --config configs/task1_grid_transformer.yaml
-    # 先跑通流程可用合成演示数据：
-    python scripts/make_demo_data.py --num 240
-    python scripts/train_task1.py --config configs/task1_cnn_gru_demo.yaml
 
 产物（outputs/<exp_name>/）：config.yaml、best.pt（验证损失最优）、last.pt、
 train_log.json（每轮损失/学习率）、predictions_test.json、metrics_test.json。
