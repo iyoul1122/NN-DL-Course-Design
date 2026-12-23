@@ -25,5 +25,5 @@ beam_size: 3
 
 metrics:
   - BLEU
-  - METEOR
   - ROUGE-L
+  - CIDEr-D

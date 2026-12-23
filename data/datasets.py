@@ -68,7 +68,7 @@ class Food500CapDataset(CaptioningDataset):
                 "caption_str": cap,
             }
         else:
-            # 评测：返回全部参考句，供 BLEU/METEOR/ROUGE-L 计算
+            # 评测：返回全部参考句，供 BLEU/ROUGE-L/CIDEr-D 计算
             return {
                 "image_id": rec["id"],
                 "image": image,

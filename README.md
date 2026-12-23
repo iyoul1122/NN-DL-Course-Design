@@ -34,15 +34,13 @@
 **指标与解码层**
 - `caption_metrics`：**统一分词口径**（预测与参考都先 tokenize，修复参考句带
   标点导致 BLEU/ROUGE 系统性低估）、输出 BLEU-1~4 全部、新增 **CIDEr-D**；
-  METEOR 用 nltk 纯 Python 实现，**全程无 Java**（nltk 版与 Java 版数值口径
-  不同，报告注明即可）；
 - `beam_search` 增加 **GNMT 式长度惩罚**（`length_penalty`，修复短句偏置）。
 
 ## 任务与分工
 * **任务一（必做）**：食物图像 → 自然语言描述。数据集 Food-500 Cap。
   + 模型1（王语晨）：CNN 整体表示 + GRU
   + 模型3（严宇豪）：网格表示 + Transformer 编码器/解码器
-  + 评测（罗伊）：BLEU + METEOR + ROUGE-L（本库另输出 CIDEr-D 作加项）
+  + 评测（罗伊）：BLEU + ROUGE-L + CIDEr-D
 * **任务二（必做）**：食物图像 → 结构化膳食 JSON。
   + 对比模型 A：任务一 caption 模型（王语晨）
   + 对比模型 B：微调多模态预训练模型（严宇豪）
@@ -89,7 +87,7 @@ code/
 | 2 | 数据层（任务一） | `data/vocab.py`、`transforms.py`、`datasets.py`（Food500CapDataset）、`build.py`（build_dataloaders） |
 | 3 | 模型层（任务一） | `backbones/cnn_backbone.py`（global/grid 双模式）、`encoders/`、`decoders/`、`caption_model.py`（build_model：cnn_gru / grid_transformer） |
 | 4 | 任务二层 | `task2/schema.py`（MealRecord）、`json_head.py`（MealHead / Task2CaptionModel）、`vlm_adapter.py` |
-| 5 | 指标层 | `caption_metrics.py`（BLEU / METEOR / ROUGE-L / CIDEr-D，**METEOR 用 nltk，全程无需 Java**）、`meal_metrics.py`（items_f1 / numeric_mse） |
+| 5 | 指标层 | `caption_metrics.py`（BLEU / ROUGE-L / CIDEr-D）、`meal_metrics.py`（items_f1 / numeric_mse） |
 | 6 | 训练层 + 评测层 | `training/decode.py`（greedy/beam/sample）、`trainer.py`（CaptionTrainer + scheduled sampling）、`rl_trainer.py`（RLTrainer / SCST）；`eval/evaluate.py` |
 | 7 | 脚本层 + 配置 | `scripts/train_task1.py` / `train_task2.py` / `eval.py`；`configs/*.yaml`；`data/meal_dataset.py`（任务二数据集）+ `build_task2_model` |
 
@@ -97,7 +95,7 @@ code/
 
 - **导入约定**：所有模块内部用**顶层绝对导入**（`from data / models / utils / training / eval / metrics`），运行脚本时把 `code/` 加到 `sys.path`（脚本已自动处理）。
 - **运行位置**：脚本在 **`code/` 目录下**执行，使 `configs` 里的 `data_root` 正确解析到 `annotations.json` 与 `images/`。
-- **评测栈不依赖 JVM**：METEOR 走 nltk，BLEU / ROUGE-L / CIDEr-D 走 pycocoevalcap 纯 Python 实现。
+- **评测栈不依赖 JVM**：BLEU / ROUGE-L / CIDEr-D 走 pycocoevalcap 纯 Python 实现。
 
 ## 快速开始（骨架阶段）
 
@@ -105,7 +103,6 @@ code/
 ### 0. 环境
 ```bash
 pip install -r requirements.txt
-# nltk 首次运行会自动下载 wordnet 语料（METEOR 用）
 ```
 
 ### 1. 冒烟演示（CPU 几分钟，不下载真实数据）

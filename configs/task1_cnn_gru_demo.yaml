@@ -29,6 +29,5 @@ beam_size: 1                      # 贪心，演示够用且快
 length_penalty: 1.0
 metrics:
 - BLEU
-- METEOR
 - ROUGE-L
 - CIDEr-D

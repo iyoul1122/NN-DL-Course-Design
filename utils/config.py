@@ -65,8 +65,8 @@ class Config:
     beam_size: int = 3           # 1=贪心，>1=束搜索
     length_penalty: float = 1.0  # GNMT 式长度惩罚指数（1.0=不惩罚，0.7 常用）
 
-    # ---- 评测（作业要求至少 3 个；CIDEr-D 为可选加项，无 Java 依赖）----
-    metrics: list = field(default_factory=lambda: ["BLEU", "METEOR", "ROUGE-L"])
+    # ---- 评测（作业要求至少 3 个；CIDEr-D 为加项，无 Java 依赖）----
+    metrics: list = field(default_factory=lambda: ["BLEU", "ROUGE-L", "CIDEr-D"])
 
     def to_dict(self) -> dict:
         return asdict(self)

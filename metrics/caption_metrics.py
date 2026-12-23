@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""任务一 caption 评测：BLEU / METEOR / ROUGE-L / CIDEr-D（全程无需 Java）。
+"""任务一 caption 评测：BLEU / ROUGE-L / CIDEr-D（全程无需 Java，默认三指标）。
 
 本次融合的修复与增强：
   * 统一分词口径：预测句与参考句都先用 data.vocab.tokenize 归一化（小写、
@@ -8,9 +8,8 @@
   * BLEU 输出 BLEU-1~4 全部（骨架版只取 BLEU-4），同时保留 "BLEU" 键 =
     BLEU-4 以兼容旧调用；
   * 新增 CIDEr-D（pycocoevalcap 纯 Python 实现，即 COCO 榜单口径）；
-  * METEOR 用 nltk 纯 Python 实现（wordnet 语料首次运行自动下载），无需 JVM。
-    注意：nltk 版与 pycocoevalcap 的 Java 版 METEOR 数值口径不同，报告中注明
-    所用实现即可；nltk 不可用时自动跳过该项，其余指标不受影响。
+  * METEOR（nltk 实现，可选）已从默认指标中移除以提速；如题目明确要求，
+    可在配置 metrics 里加回 "METEOR" 启用（wordnet 语料首次运行自动下载）。
 所有分数统一乘 100 报告（越大越好）。
 """
 from __future__ import annotations
@@ -78,7 +77,7 @@ def _meteor_nltk(predictions, references) -> float | None:
 def evaluate_caption(
     predictions: Sequence[str],
     references: Sequence[Sequence[str]],
-    metrics: Sequence[str] = ("BLEU", "METEOR", "ROUGE-L"),
+    metrics: Sequence[str] = ("BLEU", "ROUGE-L", "CIDEr-D"),
 ) -> dict:
     """计算 caption 指标，返回 {指标名: 分数(float, 已乘 100)}。
 

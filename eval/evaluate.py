@@ -21,7 +21,7 @@ from training.decode import generate_captions
 
 @torch.no_grad()
 def evaluate_caption_model(model, loader, vocab, cfg: Config, device=None,
-                           metrics=("BLEU", "METEOR", "ROUGE-L"),
+                           metrics=("BLEU", "ROUGE-L", "CIDEr-D"),
                            predictions_path=None) -> dict:
     """对任务一 caption 模型跑评测，返回 {指标: float}（已乘 100）。"""
     device = device or get_device()

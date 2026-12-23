@@ -3,7 +3,7 @@
 evaluate_meal 汇总：
   - items_F1   : 食物名 token 级 micro-F1（按样本平均）
   - 数值 MSE   : 5 个字段各自 MSE + 平均（total_weight_g 等）
-  - 文本指标   : 若同时传入 caption 字符串，复用 evaluate_caption（BLEU/METEOR/ROUGE-L）
+  - 文本指标   : 若同时传入 caption 字符串，复用 evaluate_caption（BLEU/ROUGE-L/CIDEr-D）
 """
 from __future__ import annotations
 
@@ -69,7 +69,7 @@ def evaluate_meal(
     ref_records: Sequence[MealRecord],
     pred_captions: Sequence[str] | None = None,
     ref_captions: Sequence[Sequence[str]] | None = None,
-    caption_metrics: Sequence[str] = ("BLEU", "METEOR", "ROUGE-L"),
+    caption_metrics: Sequence[str] = ("BLEU", "ROUGE-L", "CIDEr-D"),
 ) -> dict:
     """汇总任务二评测。可选传入 caption 字符串以复用任务一文本指标。"""
     result: dict = {}

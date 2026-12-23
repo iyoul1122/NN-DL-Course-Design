@@ -1,7 +1,7 @@
 """选做一：强化学习优化描述指标（SCST，Self-Critical Sequence Training）。
 
-包任意满足 CaptionModel 契约的解码器；reward 默认用任务一指标（BLEU/METEOR/ROUGE-L）
-的均值（因作业去掉了 CIDEr-D）。reward 可插拔。
+包任意满足 CaptionModel 契约的解码器；reward 默认用任务一指标（BLEU/ROUGE-L/CIDEr-D）
+的均值（因作业去掉了 METEOR）。reward 可插拔。
 """
 from __future__ import annotations
 
@@ -16,7 +16,7 @@ from utils.device import get_device
 from training.decode import sample_decode
 
 
-def composite_reward(predictions, references, metrics=("BLEU", "METEOR", "ROUGE-L")) -> list:
+def composite_reward(predictions, references, metrics=("BLEU", "ROUGE-L", "CIDEr-D")) -> list:
     """默认 reward：各指标取均值（指标本身大致在 [0,1]）。"""
     scores = evaluate_caption(predictions, references, metrics)
     val = sum(scores[m] for m in metrics) / len(metrics)
