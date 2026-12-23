@@ -26,13 +26,12 @@ grad_clip: 5.0                    # 梯度范数裁剪
 use_amp: true                     # GPU 混合精度（CPU 自动关闭）
 scheduler: plateau                # 按验证损失自动降学习率
 early_stop_patience: 6            # 验证损失连续 N 轮不下降则早停
-eval_every: 5                     # 每 N 轮在验证集跑一次指标评测
+eval_every: 10                    # 每 N 轮在验证集跑一次指标评测
 max_len: 30                       # 生成最大长度
 beam_size: 5                      # 1=贪心，>1=束搜索
 length_penalty: 0.7               # GNMT 式长度惩罚（抑制短句偏置）
 # 评测指标（作业要求至少 3 个；CIDEr-D 为加项，全程无 Java）
 metrics:
 - BLEU
-- METEOR
 - ROUGE-L
 - CIDEr-D
