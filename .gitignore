@@ -28,3 +28,8 @@ data/captions.txt
 env/
 venv/
 _whiteboard_preview.jpg
+
+# 训练结果记录（不入库）
+模型1结果.txt
+模型3结果.txt
+任务二结果.txt
