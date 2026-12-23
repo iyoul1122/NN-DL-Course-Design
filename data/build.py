@@ -29,10 +29,10 @@ def build_dataloaders(cfg: Config, vocab: Vocabulary | None = None):
     """根据 cfg 构建 train/val/test 三个 DataLoader，并返回 vocab。
 
     约定 cfg.data_root 下含：
-      annotations.json  统一格式（由 scripts/prepare_data.py 产出，见 datasets.py 契约）
+      annotations.json  统一格式（由 food500_task1_data.zip 解压得到，见 datasets.py 契约）
       images/           图像根目录
     词表优先加载 <data_root>/vocab.json；不存在则用标注构建并落盘。
-    词频阈值取 cfg.min_freq（Food-500 Cap 建议 2；合成演示数据用 1）。
+    词频阈值取 cfg.min_freq（Food-500 Cap 建议 2）。
     """
     data_root = Path(cfg.data_root)
     ann_file = data_root / "annotations.json"

@@ -6,8 +6,8 @@
 在骨架基础上完成任务一两条模型路线的实现与训练/评测增强，接口契约不变：
 
 **数据层**
-- `scripts/download_food500.py`：从 HuggingFace（hf-mirror）下载 Food-500 Cap 并生成
-  统一 `annotations.json`（内置 train/test 划分 + 2% 验证集划分、目录名统一小写）；
+- 数据由 `food500_task1_data.zip`（含 `images/` 与 `annotations.json`）手动上传解压，
+  已内置 train/val/test 划分、目录/文件名统一小写、train/test 重叠图剔除；
 - `build_dataloaders` 词频阈值参数化（`cfg.min_freq`）。
 
 **模型层**（严格遵守 `models/base.py` 契约）
@@ -59,7 +59,7 @@ code/
 ├── training/     # trainer / decode / rl_trainer
 ├── eval/         # evaluate 统一入口
 ├── utils/        # logger / seed / device / config
-└── scripts/      # train_task1 / train_task2 / eval / download_food500
+└── scripts/      # train_task1 / train_task2 / eval
 ```
 
 ## 核心接口契约（`models/base.py`）
@@ -106,13 +106,7 @@ pip install -r requirements.txt
 
 ```bash
 unzip -q -o food500_task1_data.zip
-# -> images/（24815 张，494 类）+ annotations.json（train/val/test 三划分）
-```
-
-也可从 HuggingFace 重新下载（`advancedcv/Food500Cap` + `Food500Cap_test`）：
-
-```bash
-python scripts/download_food500.py
+# -> images/（24695 张，494 类）+ annotations.json（train/val/test 三划分）
 ```
 
 ### 2. 训练（GPU）

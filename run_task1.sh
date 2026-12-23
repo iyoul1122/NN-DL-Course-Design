@@ -28,8 +28,8 @@ if [ -f "food500_task1_data.zip" ]; then
 elif [ -f "annotations.json" ]; then
   echo "检测到 annotations.json 已就位，跳过解压"
 else
-  echo "未找到 food500_task1_data.zip 或 annotations.json，回退到在线下载..."
-  python scripts/download_food500.py
+  echo "未找到 food500_task1_data.zip 或 annotations.json，请先上传数据压缩包后重试。"
+  exit 1
 fi
 
 echo "========== [4/4] 训练 + 评测（$MODEL） =========="

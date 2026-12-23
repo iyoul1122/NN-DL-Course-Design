@@ -13,7 +13,6 @@ runs/
 *.ckpt
 
 # 数据：图像与标注体积大不入库；词表自动生成也不入库
-# 真实/演示标注由 scripts/prepare_data.py / make_demo_data.py 生成，不入库
 images/
 _food500_parquet/
 data/images/
