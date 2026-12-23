@@ -113,7 +113,7 @@ def main() -> None:
                 continue
             if split == "train" and args.max_train and n_train_saved >= args.max_train:
                 continue
-            cat_s = sanitize(cat)
+            cat_s = sanitize(cat).lower()  # 统一小写目录名，规避数据源 cat 大小写不一致
             rel_path = f"{cat_s}/{fname}"
             try:
                 (image_root / cat_s).mkdir(parents=True, exist_ok=True)
