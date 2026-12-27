@@ -14,6 +14,8 @@ max_item_len: 40                # 膳食清单 token 上限，与 MealHead 生�
 model_type: grid_transformer
 embed_dim: 512
 vocab_size: 0
+finetune_backbone: true         # 端到端微调骨干（骨干单独用 backbone_lr，与任务一策略一致）
+backbone_lr: 0.00001
 
 lr: 0.0001
 epochs: 30

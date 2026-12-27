@@ -1,0 +1,23 @@
+exp_name: task2_demo
+seed: 42
+device: auto
+data_root: demo_data_task2
+batch_size: 32
+num_workers: 0
+max_caption_len: 32
+max_item_len: 40
+model_type: grid_transformer
+embed_dim: 256
+vocab_size: 0
+lr: 0.001
+epochs: 20
+teacher_forcing_ratio: 1.0
+weight_decay: 0.0
+max_len: 30
+beam_size: 3
+metrics:
+- BLEU
+- ROUGE-L
+- CIDEr-D
+finetune_backbone: false
+backbone_lr: 1.0e-05

@@ -58,11 +58,17 @@ class MealRecordDataset(CaptioningDataset):
         return self.transform(img)
 
     def _item_tokens(self, items: list[str]) -> list[int]:
-        """把多条食物名编码为 token 序列：<bos> item1 <eos> item2 <eos> ..."""
+        """把多条食物名编码为 token 序列：<bos> item1 <eos> item2 <eos> ... <eos>
+
+        末尾多补一个 <eos>（空 item）作为"终止"信号：模型学会在最后一个 item
+        之后输出 <eos><eos>，推理端据此停止生成，避免一直生成到 max_item_len
+        （过度生成会拉低 items 精确率）。
+        """
         toks = [self.item_vocab.bos_idx]
         for name in items:
             toks += self.item_vocab.encode(tokenize(name))
             toks.append(self.item_vocab.eos_idx)
+        toks.append(self.item_vocab.eos_idx)  # 终止标记（空 item）
         return toks[: self.max_item_len]
 
     def __getitem__(self, idx):
