@@ -36,3 +36,6 @@ _whiteboard_preview.jpg
 
 # 任务二演示数据：图像不入库（make_meal_demo_data.py 可重新生成）
 demo_data_task2/images/
+
+# 任务一演示数据（沙盒冒烟用，图像不入库）
+demo_data_task1/

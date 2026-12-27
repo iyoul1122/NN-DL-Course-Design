@@ -2,6 +2,35 @@
 基于编解码框架的食物图像描述生成 + 结构化膳食记录。本仓库为**统一代码框架**：
 三个人在同一套接口契约下并行开发，由架构负责人统一训练 / 评测 / 联调。
 
+## 本次更新（任务二评测 + 选做二 LLM-as-Judge）
+- **任务二路线 A 评测链路打通**：`train_task2.py` 全链路可跑
+  （MSE + item CE 联合损失，按验证集 `numeric_MSE_mean` 选最优权重）；
+- **修复 MealHead item 过度生成**：数据层末尾补终止 `<eos>`（空 item），
+  生成端识别连续 `<eos>` 停止，不再一律生成到 `max_item_len`
+  （演示集 items 精确率 0.056 → 0.208）；
+- **任务二骨干策略与任务一对齐**：`build_task2_model` 透传
+  `arch / pretrained / finetune_backbone`，微调时骨干自动用 `backbone_lr`
+  分组学习率（`configs/task2.yaml` 已开启）；
+- **新增任务二演示数据**：`scripts/make_meal_demo_data.py` 生成 240 道合成菜
+  （图像内容与膳食字段可学习），无全量数据也能冒烟全链路；
+- **选做二 LLM-as-Judge**（`eval/llm_judge.py` + `scripts/eval_llm_judge.py`）：
+  大模型按 准确性/流畅度/相关性 三维打分（1~5），支持 OpenAI 兼容接口 /
+  `z-ai` CLI / 离线启发式三种后端，带限流退避重试。
+
+任务二冒烟（无需真实数据）：
+```bash
+python scripts/make_meal_demo_data.py --out demo_data_task2 --num 240
+python scripts/train_task2.py --config configs/task2_demo.yaml
+```
+LLM-as-Judge（对任务一导出的预测打分）：
+```bash
+python scripts/eval.py --task task1 --config configs/task1_cnn_gru.yaml \
+    --checkpoint outputs/task1_cnn_gru/best.pt          # 先导出 predictions_test.json
+python scripts/eval_llm_judge.py \
+    --predictions outputs/eval_task1_cnn_gru/predictions_test.json \
+    --backend cli --batch-size 20                      # 批量模式抗限流；或 --backend openai（见脚本说明）
+```
+
 ## 本次融合更新（任务一联调版）
 在骨架基础上完成任务一两条模型路线的实现与训练/评测增强，接口契约不变：
 

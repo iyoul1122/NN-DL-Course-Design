@@ -207,3 +207,67 @@ def judge_predictions(records: list[dict], client=None, limit: int | None = None
     } if details else {}
     return {"count": len(details), "mean": mean,
             "llm_fallback_count": fails, "details": details}
+
+
+def judge_predictions_batch(records: list[dict], client, batch_size: int = 20,
+                            log=print) -> dict:
+    """批量打分：一次请求评一整批，调用次数降为 ceil(N/batch_size)。
+
+    限流敏感环境（如按请求数限流的免费 API）推荐用批量模式；
+    某批解析失败时该批整体回退启发式打分。
+    """
+    import time
+
+    details, fails = [], 0
+    for start in range(0, len(records), batch_size):
+        chunk = records[start:start + batch_size]
+        lines, metas = [], []
+        for i, rec in enumerate(chunk, 1):
+            refs = rec.get("reference") or []
+            if isinstance(refs, str):
+                refs = [refs]
+            ref = " / ".join(refs) if refs else "(none)"
+            lines.append(f"{i}. REF: {ref}\n   GEN: {rec['prediction']}")
+            metas.append((rec.get("image_id"), rec["prediction"], list(refs)))
+        prompt = (
+            "Score EACH generated caption below on accuracy / fluency / relevance "
+            "(integers 1-5, 5 = best; accuracy = same food/content as the reference, "
+            "fluency = grammar and readability, relevance = sensible food description). "
+            f"Respond with ONLY a JSON array of {len(chunk)} objects IN ORDER, like "
+            '[{"accuracy": 4, "fluency": 5, "relevance": 4}, ...].\n\n'
+            + "\n".join(lines)
+        )
+        scores_list: list[dict] | None = None
+        try:
+            text = client.chat(prompt)
+            m = re.search(r"\[.*\]", text, re.S)
+            if m:
+                arr = json.loads(m.group(0))
+                if isinstance(arr, list) and len(arr) == len(chunk):
+                    scores_list = []
+                    for item in arr:
+                        s = _parse_scores(json.dumps(item))
+                        scores_list.append(s if s else
+                                           heuristic_judge(*metas[len(scores_list)][1:]))
+        except Exception:  # noqa: BLE001 —— 整批失败则整体回退
+            scores_list = None
+        if scores_list is None:
+            scores_list = []
+            for _id, pred, refs in metas:
+                h = heuristic_judge(pred, refs)
+                h["llm_failed"] = True
+                scores_list.append(h)
+        for (image_id, pred, refs), scores in zip(metas, scores_list):
+            fails += int(bool(scores.get("llm_failed") or scores.get("heuristic")))
+            details.append({"image_id": image_id, "prediction": pred,
+                            "reference": refs, "scores": scores})
+        log(f"[llm-judge] 批 {start // batch_size + 1}: "
+            f"{min(start + batch_size, len(records))}/{len(records)} 已完成")
+        if start + batch_size < len(records):
+            time.sleep(2.0)
+    mean = {
+        dim: round(sum(d["scores"][dim] for d in details) / len(details), 3)
+        for dim in DIMENSIONS
+    } if details else {}
+    return {"count": len(details), "mean": mean,
+            "llm_fallback_count": fails, "details": details, "batch_mode": True}

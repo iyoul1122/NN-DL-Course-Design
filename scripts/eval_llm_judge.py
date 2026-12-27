@@ -29,7 +29,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from eval.llm_judge import (
-    DIMENSIONS, CliClient, OpenAICompatClient, heuristic_judge, judge_predictions,
+    DIMENSIONS, CliClient, OpenAICompatClient, heuristic_judge,
+    judge_predictions, judge_predictions_batch,
 )
 
 
@@ -45,6 +46,8 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--api-key-env", default="LLM_API_KEY",
                    help="API key 所在环境变量名（默认 LLM_API_KEY）")
     p.add_argument("--limit", type=int, default=None, help="只评前 N 条（控制调用成本）")
+    p.add_argument("--batch-size", type=int, default=0,
+                   help=">0 时启用批量模式：一次请求评一批（限流环境推荐，如 20）")
     p.add_argument("--out", default=None, help="输出 json 路径")
     return p.parse_args()
 
@@ -68,7 +71,11 @@ def main() -> None:
     else:
         client = None  # heuristic_judge 兜底
 
-    result = judge_predictions(records, client=client, limit=args.limit)
+    if args.batch_size and args.batch_size > 0 and client is not None:
+        result = judge_predictions_batch(records, client=client,
+                                         batch_size=args.batch_size)
+    else:
+        result = judge_predictions(records, client=client, limit=args.limit)
 
     pred_path = Path(args.predictions)
     out = (Path(args.out) if args.out else
