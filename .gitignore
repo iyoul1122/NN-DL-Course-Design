@@ -11,6 +11,7 @@ runs/
 *.pt
 *.pth
 *.ckpt
+*.png
 
 # 数据：图像与标注体积大不入库；词表自动生成也不入库
 dataset/
