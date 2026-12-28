@@ -55,11 +55,19 @@ class MealHead(nn.Module):
         B, device = context_vec.size(0), context_vec.device
         tokens = torch.full((B, 1), self.bos_idx, dtype=torch.long, device=device)
         hidden = None
+        finished = torch.zeros(B, dtype=torch.bool, device=device)
+        prev_eos = torch.zeros(B, dtype=torch.bool, device=device)
         for _ in range(self.max_item_len):
             emb = self.item_embed(tokens[:, -1:].squeeze(1))
             gru_in = torch.cat([emb, context_vec], dim=-1).unsqueeze(1)
             out, hidden = self.item_gru(gru_in, hidden)
             nxt = self.item_fc(out.squeeze(1)).argmax(dim=-1, keepdim=True)
+            # 连续两个 <eos>（空 item）视为清单结束：已结束的行恒输出 <eos>
+            cur_eos = nxt.squeeze(1) == self.eos_idx
+            finished = finished | (prev_eos & cur_eos)
+            nxt = torch.where(finished.unsqueeze(1),
+                              torch.full_like(nxt, self.eos_idx), nxt)
+            prev_eos = nxt.squeeze(1) == self.eos_idx
             tokens = torch.cat([tokens, nxt], dim=1)
         return tokens[:, 1:]  # (B, L) 含 <eos> 分隔
 

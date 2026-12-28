@@ -79,7 +79,18 @@ def main() -> None:
     )
 
     model = build_task2_model(cfg, item_vocab_size=len(item_vocab)).to(device)
-    optimizer = Adam(model.parameters(), lr=cfg.lr, weight_decay=cfg.weight_decay)
+    # 骨干分组学习率：微调骨干时骨干单独用较小的 backbone_lr（与任务一训练策略一致）
+    if getattr(cfg, "finetune_backbone", False) and hasattr(model.encoder, "backbone"):
+        backbone_ids = {id(p) for p in model.encoder.backbone.parameters()}
+        optimizer = Adam(
+            [{"params": [p for p in model.parameters() if id(p) not in backbone_ids],
+              "lr": cfg.lr},
+             {"params": list(model.encoder.backbone.parameters()),
+              "lr": float(getattr(cfg, "backbone_lr", 1e-5))}],
+            weight_decay=cfg.weight_decay,
+        )
+    else:
+        optimizer = Adam(model.parameters(), lr=cfg.lr, weight_decay=cfg.weight_decay)
     criterion_num = nn.MSELoss()
     criterion_item = nn.CrossEntropyLoss(ignore_index=item_vocab.pad_idx)
 
