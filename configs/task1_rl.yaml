@@ -1,0 +1,35 @@
+# 选做一：SCST 强化学习优化描述指标（正式配置，GPU）
+# 从任务一交叉熵训练的 best.pt 热启动，RL 直接优化 reward（默认逐样本实体 F1）
+exp_name: task1_cnn_gru_rl
+seed: 42
+device: auto
+data_root: "dataset/task1"
+batch_size: 64
+num_workers: 4
+max_caption_len: 32
+min_freq: 2
+model_type: cnn_gru
+embed_dim: 512
+vocab_size: 0
+arch: resnet50
+pretrained: true
+finetune_backbone: false          # RL 阶段冻结骨干，只微调解码器（稳定且省显存）
+backbone_lr: 0.00001
+gru_layers: 1
+dropout: 0.3
+
+# ---- RL（SCST）----
+init_checkpoint: "outputs/task1_cnn_gru/best.pt"   # 交叉熵训练产物
+reward: "entity_f1"               # 'entity_f1'（默认，逐样本）| 'cider'（逐样本CIDEr-D）| 'composite'
+rl_temperature: 1.0               # 采样温度（1.0 标准 SCST）
+lr: 0.00005                       # RL 微调用小学习率，防止策略崩溃
+epochs: 3                         # RL 轮数（每轮 = 全训练集一遍 SCST）
+
+max_len: 30
+beam_size: 5
+length_penalty: 0.7
+
+metrics:
+- BLEU
+- ROUGE-L
+- CIDEr-D

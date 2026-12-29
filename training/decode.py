@@ -94,7 +94,8 @@ def sample_decode(decoder, context, max_len: int = 30, bos_idx: int = 1,
     out = []
     for row in hyp[:, 1:]:
         if (row == eos_idx).any():
-            row = row[:(row == eos_idx).nonzero(as_tuple=False)[0][0].item()]
+            # 保留 <eos>：RL 的 NLL 目标需含终止符，避免训练中"停止"行为被训飞
+            row = row[:(row == eos_idx).nonzero(as_tuple=False)[0][0].item() + 1]
         out.append(row)
     return out
 

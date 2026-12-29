@@ -68,6 +68,11 @@ class Config:
     # ---- 评测（作业要求至少 3 个；CIDEr-D 为加项，无 Java 依赖）----
     metrics: list = field(default_factory=lambda: ["BLEU", "ROUGE-L", "CIDEr-D"])
 
+    # ---- 选做一：强化学习（SCST）----
+    init_checkpoint: str = ""      # RL 热启动权重（任务一交叉熵训练的 best.pt）
+    reward: str = "entity_f1"      # 'entity_f1'（逐样本实体F1）| 'cider'（逐样本CIDEr-D）| 'composite'（句群级，兼容旧版）
+    rl_temperature: float = 1.0    # SCST 采样温度
+
     def to_dict(self) -> dict:
         return asdict(self)
 

@@ -141,6 +141,23 @@ code/
 搭建 Flask 演示系统（`webapp/`），支持本地选图 → 生成描述，并加模型切换下拉框
 对比模型1/模型3，用于课程答辩与成果展示。
 
+### 阶段 5：选做① SCST 强化学习
+- `training/rl_trainer.py`：在 RLTrainer 骨架上补齐 SCST 三处关键实现——
+  **逐样本奖励**（`entity_f1_reward` 词级实体 F1、`cider_reward` 逐样本 CIDEr-D，
+  `get_reward_fn` 按名选择；旧句群级 `composite_reward` 保留兼容）、
+  **采样序列补 `<bos>`**（修复首 token 无梯度）、**NLL 目标保留 `<eos>`**（防止
+  "停止"行为被训飞）；
+- `scripts/train_rl.py`：训练入口——加载交叉熵权重 → 测试集评基线 → SCST
+  （采样 reward 减 greedy 基线为优势）→ 按验证集 CIDEr-D 选最优 →
+  输出前后对比 `outputs/<exp>/metrics_rl.json`；
+- 配置：`configs/task1_rl.yaml`（正式，reward 可选 entity_f1 / cider / composite）
+  与 `configs/task1_rl_demo.yaml`（演示，CPU 几分钟）。
+
+```bash
+# 正式（AutoDL，需先用 task1_cnn_gru.yaml 训出交叉熵基线）
+python scripts/train_rl.py --config configs/task1_rl.yaml
+```
+
 ---
 
 ## 快速开始
