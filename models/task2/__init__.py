@@ -1,6 +1,7 @@
 """任务二模型包：固定契约 + 结构化头 + VLM 适配接口。"""
 from models.task2.build import build_task2_model
 from models.task2.json_head import MealHead, Task2CaptionModel
+from models.task2.qwen_adapter import QwenNutritionAdapter
 from models.task2.schema import (
     FIELD_META,
     MealRecord,
@@ -21,4 +22,5 @@ __all__ = [
     "build_task2_model",
     "VLMAdapter",
     "DummyVLMAdapter",
+    "QwenNutritionAdapter",
 ]

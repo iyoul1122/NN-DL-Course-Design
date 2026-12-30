@@ -68,6 +68,12 @@ class Config:
     # ---- 评测（作业要求至少 3 个；CIDEr-D 为加项，无 Java 依赖）----
     metrics: list = field(default_factory=lambda: ["BLEU", "ROUGE-L", "CIDEr-D"])
 
+    # ---- 路线 B（VLM 微调）----
+    vlm_base_model: str = ""           # Qwen2.5-VL 基座模型路径
+    vlm_adapter: str = ""              # LoRA adapter checkpoint 路径
+    vlm_batch_size: int = 32           # VLM 推理批大小
+    vlm_max_new_tokens: int = 192      # VLM 生成最大 token 数
+
     def to_dict(self) -> dict:
         return asdict(self)
 

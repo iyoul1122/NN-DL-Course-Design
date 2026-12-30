@@ -59,3 +59,17 @@ def evaluate_meal_model(predictor, loader, cfg: Config, device=None) -> dict:
         pred_records.extend(predictor(images))
         ref_records.extend(batch["record"])
     return evaluate_meal(pred_records, ref_records)
+
+def evaluate_meal_model_vlm(adapter, loader, cfg: Config, device=None) -> dict:
+    """路线 B VLM 评测：adapter 接收图像路径列表而非 Tensor。
+
+    adapter: VLMAdapter 实例（predict_meal 接收路径/PIL 列表）。
+    数据集需在 batch 中提供 'record' 和 'file_name'。
+    """
+    image_root = loader.dataset.image_root
+    pred_records, ref_records = [], []
+    for batch in loader:
+        paths = [str(image_root / fn) for fn in batch["file_name"]]
+        pred_records.extend(adapter.predict_meal(paths))
+        ref_records.extend(batch["record"])
+    return evaluate_meal(pred_records, ref_records)

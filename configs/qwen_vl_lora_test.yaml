@@ -1,0 +1,47 @@
+### model
+# 基座模型路径：从魔搭拉取后填入本地路径
+model_name_or_path: ./model/Qwen2.5-VL-7B-Instruct
+trust_remote_code: true
+
+### method
+stage: sft
+do_train: true
+finetuning_type: lora
+lora_target: all
+lora_rank: 8
+lora_alpha: 16
+lora_dropout: 0.05
+
+### dataset
+dataset: nutrition5k_train
+dataset_dir: ./.cache/llamafactory
+template: qwen2_vl
+cutoff_len: 1024
+max_samples: 10
+overwrite_cache: true
+preprocessing_num_workers: 1
+
+### output
+output_dir: ./output/qwen_vl_lora_test
+logging_steps: 1
+save_steps: 9999
+overwrite_output_dir: true
+
+### train
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 1
+learning_rate: 5.0e-5
+num_train_epochs: 1.0
+bf16: false
+fp16: true
+
+### eval
+eval_strategy: "no"
+
+### quantization
+quantization_bit: 4
+quantization_method: bitsandbytes
+
+### image
+image_max_pixels: 50176
+image_min_pixels: 3136

@@ -1,0 +1,23 @@
+# 任务二路线 B：Qwen2.5-VL LoRA 微调模型评测配置
+exp_name: task2_vlm
+seed: 42
+device: auto
+
+# 数据
+data_root: "dataset/task2"
+batch_size: 32
+num_workers: 4
+max_item_len: 40
+
+# 路线 B 专用：VLM 微调模型
+model_type: vlm
+vlm_base_model: ""              # Qwen2.5-VL-7B-Instruct 基座模型路径
+vlm_adapter: ""                 # LoRA adapter checkpoint 路径
+vlm_batch_size: 32
+vlm_max_new_tokens: 192
+
+# 评测指标
+metrics:
+  - BLEU
+  - ROUGE-L
+  - CIDEr-D

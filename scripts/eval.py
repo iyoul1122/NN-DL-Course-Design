@@ -31,6 +31,8 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--task", choices=["task1", "task2"], required=True)
     p.add_argument("--config", required=True, help="配置文件 yaml 路径")
     p.add_argument("--checkpoint", required=True, help="模型权重 .pt 路径")
+    p.add_argument("--route", choices=["a", "vlm"], default="a",
+                   help="task2 路线选择：a=caption模型+头（默认），vlm=微调VLM")
     p.add_argument("--out_dir", default=None,
                    help="结果输出目录（默认 outputs/eval_<exp_name>）")
     return p.parse_args()
@@ -67,13 +69,22 @@ def main() -> None:
         )
     else:
         from data.build import build_meal_dataloaders
-        from models.task2 import build_task2_model
-        from eval.evaluate import evaluate_meal_model
+        from eval.evaluate import evaluate_meal_model, evaluate_meal_model_vlm
         loaders, item_vocab = build_meal_dataloaders(cfg)
-        model = build_task2_model(cfg, item_vocab_size=len(item_vocab)).to(device)
-        _load_state(model, args.checkpoint, device)
-        predictor = lambda imgs: model.predict_meal(imgs, item_vocab.decode)
-        scores = evaluate_meal_model(predictor, loaders["test"], cfg, device)
+        if args.route == "vlm":
+            from models.task2 import QwenNutritionAdapter
+            adapter = QwenNutritionAdapter(
+                lora_adapter=args.checkpoint,
+                base_model=cfg.vlm_base_model,
+                batch_size=cfg.vlm_batch_size,
+            )
+            scores = evaluate_meal_model_vlm(adapter, loaders["test"], cfg, device)
+        else:
+            from models.task2 import build_task2_model
+            model = build_task2_model(cfg, item_vocab_size=len(item_vocab)).to(device)
+            _load_state(model, args.checkpoint, device)
+            predictor = lambda imgs: model.predict_meal(imgs, item_vocab.decode)
+            scores = evaluate_meal_model(predictor, loaders["test"], cfg, device)
 
     log.info(f"[eval/{args.task}] {scores}")
     with open(out_dir / "metrics_test.json", "w", encoding="utf-8") as f:

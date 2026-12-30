@@ -78,8 +78,8 @@ class MealRecordDataset(CaptioningDataset):
                 "item_tokens": torch.tensor(item_toks, dtype=torch.long),
             }
         else:
-            # 评测：返回参考 MealRecord，供 F1 + MSE 计算
-            return {"image": image, "record": record}
+            # 评测：返回参考 MealRecord，供 F1 + MSE 计算；file_name 供路线 B VLM 使用
+            return {"image": image, "record": record, "file_name": rec["file_name"]}
 
 
 def meal_collate_fn(batch: list[dict]) -> dict:
@@ -94,7 +94,11 @@ def meal_collate_fn(batch: list[dict]) -> dict:
             padded[i, : len(b["item_tokens"])] = b["item_tokens"]
         return {"image": images, "nums": nums, "item_tokens": padded, "length": lengths}
     else:
-        return {"image": images, "record": [b["record"] for b in batch]}
+        return {
+            "image": images,
+            "record": [b["record"] for b in batch],
+            "file_name": [b["file_name"] for b in batch],
+        }
 
 
 def build_meal_vocab(ann_file: str | Path, min_freq: int = 1) -> Vocabulary:
